@@ -9,12 +9,14 @@ export function shuffle(items, random = Math.random) {
   return result;
 }
 
-export function createGame(boss, openingCards, encounterCards, specialCards, random = Math.random) {
+export function createGame(boss, openingCards, encounterCards, specialCards, random = Math.random, { includeTyrantEncounters = true } = {}) {
   if (!boss || !Number.isInteger(boss.dayLimit) || boss.dayLimit < openingCards.length ||
-      !Number.isInteger(boss.requiredProgress) || boss.requiredProgress < 0 || !Array.isArray(boss.bossCards)) {
+      !Number.isInteger(boss.requiredProgress) || boss.requiredProgress < 0 || !Array.isArray(boss.bossCards) ||
+      typeof includeTyrantEncounters !== 'boolean') {
     throw new Error('The selected boss has invalid settings.');
   }
-  const needed = boss.dayLimit - openingCards.length - boss.bossCards.length;
+  const tyrantCards = includeTyrantEncounters ? boss.bossCards : [];
+  const needed = boss.dayLimit - openingCards.length - tyrantCards.length;
   if (needed < 0 || needed > encounterCards.length) {
     throw new Error('The selected boss does not have enough room or encounter cards for its day limit.');
   }
@@ -22,7 +24,8 @@ export function createGame(boss, openingCards, encounterCards, specialCards, ran
   return {
     version: SAVE_VERSION,
     boss: { name: boss.name, dayLimit: boss.dayLimit, requiredProgress: boss.requiredProgress },
-    deck: [...openingCards, ...shuffle([...boss.bossCards.map(card => ({ ...card, tyrantEncounter: true })), ...encounters], random)],
+    deck: [...openingCards, ...shuffle([...tyrantCards.map(card => ({ ...card, tyrantEncounter: true })), ...encounters], random)],
+    includeTyrantEncounters,
     tyrantEncountersIdentified: true,
     openingCount: openingCards.length,
     specialCards: [...specialCards],

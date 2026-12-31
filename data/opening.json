@@ -47,23 +47,29 @@
     },
     {
       "title": "Crossing sibron",
-      "description": "You see the first town in the distance. They dont like gearlocs there.",
-      "reward": null,
+      "description": "You need to cross the river Sibron.",
+      "reward": "1 levelup",
       "progressPoints": 1,
       "options": [
         {
-          "title": "Sneak through it",
-          "description": "All players roll a D6\r\n1-2: The next encounter will be the first available tyrant encounter in the deck.",
-          "effect": "next-tyrant-on-roll",
+          "title": "Cross by boat.",
+          "description": "You enjoy a peaceful boat ride across the river.",
           "type": "Encounter",
-          "reward": "1 levelup",
-          "progressPoints": 1
+          "reward": null,
+          "progressPoints": 0
         },
         {
-          "title": "Ask Mohlnor to help you around it over the river",
-          "description": "Shuffle the Mohlnor Traders special encounter into the deck.",
+          "title": "Cross by kayak",
+          "description": "Each gearlock must exhaust 2 skill dice or remove 1 dice temporarily from their mat. This is active until  the next battle has taken place.",
           "type": "Encounter",
-          "reward": "1 trove loot each",
+          "reward": "1 levelup, 1 loot each",
+          "progressPoints": 0
+        },
+        {
+          "title": "Cross by barrel",
+          "description": "Each gearloc must roll all their attack, defense and unlocked skill dice. For each bones rolled exhaust that dice until the next battle has taken place.",
+          "type": "Encounter",
+          "reward": "1 levelup, 1 trove loot each",
           "progressPoints": 0
         }
       ]

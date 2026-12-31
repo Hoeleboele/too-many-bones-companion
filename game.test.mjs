@@ -18,6 +18,28 @@ test('builds a full deck with ordered opening and boss encounter', () => {
   assert.equal(game.deck.filter(item => item.title === 'Boss card').length, 1);
 });
 
+test('excluding Tyrant encounters replaces each one with a random linked-deck card', () => {
+  const multiBoss = { ...boss, dayLimit: 7, bossCards: [card('Boss A'), card('Boss B')] };
+  const encounters = [card('A'), card('B'), card('C'), card('D'), card('E')];
+  const create = random => createGame(multiBoss, opening, encounters, [], random, { includeTyrantEncounters: false });
+  const game = create(() => 0);
+  const otherGame = create(() => 0.99);
+  assert.equal(game.deck.length, multiBoss.dayLimit);
+  assert.deepEqual(game.deck.slice(0, 3).map(item => item.title), ['First', 'Second', 'Third']);
+  assert.equal(game.includeTyrantEncounters, false);
+  assert.equal(game.deck.some(item => item.tyrantEncounter), false);
+  assert.ok(game.deck.slice(3).every(item => encounters.includes(item)));
+  assert.equal(new Set(game.deck.slice(3)).size, 4);
+  assert.notDeepEqual(game.deck.slice(3).map(item => item.title).sort(), otherGame.deck.slice(3).map(item => item.title).sort());
+  assert.equal(JSON.parse(JSON.stringify(game)).includeTyrantEncounters, false);
+  assert.equal(restoreTyrantReshuffles(game, multiBoss), false);
+});
+
+test('excluding Tyrant encounters reports when there are not enough replacement cards', () => {
+  assert.throws(() => createGame(boss, opening, [card('A'), card('B')], [], () => 0, { includeTyrantEncounters: false }), /not have enough room or encounter cards/);
+  assert.throws(() => createGame(boss, opening, [], [], () => 0, { includeTyrantEncounters: 'false' }), /invalid settings/);
+});
+
 test('adds only selected special card after protected openings without advancing the day', () => {
   const game = makeGame();
   addSpecialEncounter(game, 0, () => 0);
@@ -171,6 +193,11 @@ test('bundled adventure data produces playable decks for every boss', async () =
     const encounters = (await load(configuredBoss.deck)).cards;
     const game = createGame(configuredBoss, openingCards, encounters, specialCards);
     assert.equal(game.deck.length, configuredBoss.dayLimit);
+    assert.equal(game.deck.filter(encounter => encounter.tyrantEncounter).length, configuredBoss.bossCards.length);
+    const withoutTyrant = createGame(configuredBoss, openingCards, encounters, specialCards, Math.random, { includeTyrantEncounters: false });
+    assert.equal(withoutTyrant.deck.length, configuredBoss.dayLimit);
+    assert.equal(withoutTyrant.deck.filter(encounter => encounter.tyrantEncounter).length, 0);
+    assert.ok(withoutTyrant.deck.slice(openingCards.length).every(encounter => encounters.includes(encounter)));
     for (const encounter of [...game.deck, ...game.specialCards]) {
       assert.ok(encounter.title && encounter.description && encounter.options?.length);
       assert.ok(encounter.options.every(option => option.title && option.description));

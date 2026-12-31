@@ -61,6 +61,12 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .setup-stats span, .status-strip span, .progress-label span { color: #b4c8ca; font-size: 9px; font-weight: 700; }
 .setup-stats strong { font: 600 24px/1 'Cinzel', Georgia, serif; }
 .setup-stats small { font: 700 10px 'DM Sans', sans-serif; color: #b4c8ca; }
+.setup-deck-option { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 24px; cursor: pointer; }
+.setup-deck-option input { flex: none; margin: 3px 0 0; accent-color: #e8b979; }
+.setup-deck-option input:focus-visible { outline: 3px solid #f4c985; outline-offset: 3px; }
+.setup-deck-option span { display: flex; flex-direction: column; gap: 5px; }
+.setup-deck-option strong { color: var(--ink); font-size: 13px; }
+.setup-deck-option small { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .setup-aside { padding: 28px; background: linear-gradient(150deg, #405863, #1a2b33 75%); border-color: #78827b; position: relative; overflow: hidden; }
 .aside-number { color: #819298; opacity: .5; font: 700 90px/.8 'Cinzel', Georgia, serif; text-align: right; }
 .setup-aside .overline { margin-top: 40px; }

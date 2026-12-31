@@ -65,6 +65,7 @@ function renderSetup() {
         <label class="field-label" for="boss-select">TYRANT</label>
         <div class="select-wrap"><select id="boss-select">${bosses.map((boss, index) => `<option value="${index}">${escape(boss.name)}</option>`).join('')}</select>${icon('chevron-down')}</div>
         <div id="boss-details"></div>
+        <label class="setup-deck-option"><input id="include-tyrant-encounters" type="checkbox" checked><span><strong>Include Tyrant encounters</strong><small>When unchecked, replace them with random encounters from this Tyrant's deck.</small></span></label>
         <button class="button primary wide" data-action="start">BEGIN ADVENTURE ${icon('arrow-right')}</button>
       </div>
       <aside class="setup-aside"><div class="aside-number">01</div><div class="overline">THE LONG ROAD</div><h2>One day.<br>One encounter.</h2><p>Build your party, follow the trail, and collect enough progress to face your Tyrant.</p><div class="aside-rule"></div><span>THE STORY IS YOURS TO TELL</span></aside>
@@ -148,8 +149,9 @@ root.addEventListener('click', async event => {
     if (action === 'start') {
       button.disabled = true;
       const boss = bosses[Number(root.querySelector('#boss-select').value)];
+      const includeTyrantEncounters = root.querySelector('#include-tyrant-encounters').checked;
       const deck = await loadJson(boss.deck);
-      game = createGame(boss, openingCards, deck.cards, specialCards);
+      game = createGame(boss, openingCards, deck.cards, specialCards, Math.random, { includeTyrantEncounters });
       page = 0;
       selectedOption = null;
       save();

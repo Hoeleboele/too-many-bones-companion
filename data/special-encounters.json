@@ -16,11 +16,11 @@
       "options": [{ "title": "Explore the doorway", "description": "Resolve this special encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
     },
     {
-      "title": "Mohlnor Traders",
-      "description": "Temporary special encounter. Replace this card with the Mohlnor traders encounter.",
+      "title": "Hunting the hunters",
+      "description": "Temporary special encounter. Replace this card with the Hunting the hunters encounter.",
       "reward": null,
       "progressPoints": 0,
-      "options": [{ "title": "Meet the traders", "description": "Resolve this special encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+      "options": [{ "title": "Hunt the hunters", "description": "Resolve this special encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
     }
   ]
 }
