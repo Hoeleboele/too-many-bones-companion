@@ -1,0 +1,637 @@
+{
+  "name": "Base set",
+  "cards": [
+    {
+      "title": "Caverns or Cake",
+      "description": "At a crossroads to the left is a cave to the right a sleeping raiders party with cake.",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Look for loot in the cave",
+          "description": "BQ: baddie pts\r\nParty 1-2: Add 6 pts\r\nParty 3-4: Add 12 pts",
+          "type": "Fight",
+          "reward": "2 trove loot",
+          "progressPoints": 0
+        },
+        {
+          "title": "Steal the cake from the sleeping raiders",
+          "description": "BQ: baddie pts\r\nParty has Surprise.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Its a trap",
+      "description": "You stand on leaves that look out of place. From the bush you hear FREEZE nobody move",
+      "reward": "1 levelup, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Find and disarm the trap",
+          "description": "BQ: baddie pts\r\nMake a lockpick attempt 4L - 3T On fail do the other choice.\r\nOn success, baddies have Surprise.",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Eyes up and freeze!",
+          "description": "BQ: baddie pts\r\nRoll a D6. The Gearloc with HP closest to the die roll loses 3 HP.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Unsteady Ground",
+      "description": "You setup camp in quicksand...",
+      "reward": null,
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Tie ropes to arrows and shoot them into the trees.",
+          "description": "Place a Def Die on the baddie ranged pos. Everyone gets 4 shots on fresh targets. flick a dice from the gearloc ranged pos. Hit the defense dice without flicking them off the map.",
+          "type": "Encounter",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Mohlnor aid us its a costly option.",
+          "description": "Shuffle the mohlnor special encounter into the deck.",
+          "type": "Encounter",
+          "reward": "1 loot card each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Go big or go home",
+      "description": "2 groups of enemies come towards you. One small one big.",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Fight big group",
+          "description": "BQ: Baddie pts\r\nParty 1-2: Add a 5 pts baddie\r\nParty 3-4: Add two 5 pts baddies",
+          "type": "Fight",
+          "reward": "2 loot cards each",
+          "progressPoints": 0
+        },
+        {
+          "title": "Fight the small group",
+          "description": "BQ: Baddie pts\r\nSubtract 2 baddie pts from BQ",
+          "type": "Fight",
+          "reward": "1 loot card",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Something about this stinks",
+      "description": "Fork in the road. Left a death smell, right a path through an open field",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Go through the bog path",
+          "description": "BQ: Baddie pts\r\nEach gearloc's dex capped at 3, Roll a D6 at the end of each round if 1-3 all gearlocs take 1 true damage.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Go through the open fields path",
+          "description": "BQ: Baddie pts\r\nEach gearloc rolls their defense dice before the fight. (bones dont count)\r\nRanged baddies have +1 attack.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "A bed of bones",
+      "description": "Moving into a cave network you are being ambushed!",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Run in all directions!",
+          "description": "BQ: Baddie pts\r\nAdd a 20 pts baddie on top of the BQ\r\nchoose with party to exhaust 1-6 attack or defense dice.\r\nAt the start of a round roll a D6 if equal or lower then amount exhausted stun a 20 pts baddie.",
+          "type": "Fight",
+          "reward": "1 trove loot each, 1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Run away toghether",
+          "description": "BQ: Baddie pts\r\nEach gearloc takes 2 damage before the fight.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "A Kobold Konundrum",
+      "description": "You find a Kobold tied down on the ground by his hands and feet.",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Kill it",
+          "description": "nothing happens.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Save the lizard",
+          "description": "BQ: Baddie pts\r\nParty 1-2: add two 1 pts baddies on top of BQ\r\nParty 3-4: add two 5 pts baddies on top of BQ",
+          "type": "Fight",
+          "reward": "1 levelup, 1 loot each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "The dreaded bog",
+      "description": "You see enemies up ahead in the bog",
+      "reward": "1 loot each",
+      "progressPoints": 2,
+      "options": [
+        {
+          "title": "Fight them",
+          "description": "BQ: Baddie pts\r\nParty 1-2: add 3 baddie pts\r\nParty 3-4: add 6 baddie pts\r\nFill the BQ with bog enemies in this order: Active, defeated, inactive",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 1
+        },
+        {
+          "title": "Find a way around them",
+          "description": "BQ: Baddie pts\r\nEach gearloc must roll a D6 if higher then your health you start the fight with 2 poison.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Gearlocs need food badly",
+      "description": "You food supply is almost depleted",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Hunt",
+          "description": "place all gearlocks on the map. place a health token on every empty space. at the start of a round roll a dice. all critters in the collumn rolled must move on another health token. if you dont kill a token in 1 hit or cant move a token on another one they are removed. all tokens collected become buff hp for the killer.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Sticks and stones",
+      "description": "You wake up to find your gear to be stolen. You hear something nearby.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Move to the sound",
+          "description": "BQ: Baddie pts\r\nyou cannot use skill dice this fight. Bones count for double the amount.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Split up and search",
+          "description": "BQ: Baddie pts\r\nYou cannot use skill dice until you defeat the first baddie.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Why cant we all just get along?",
+      "description": "There is a blockade of enemies on the road.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Charge the frontline",
+          "description": "BQ: Baddie pts\r\nMust eliminate all Melee baddies before targeting ranged baddies.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Keep distance",
+          "description": "BQ: Baddie pts\r\nOn round 1-2 Melee gearlocs can only roll defense dice. (no attack or skill dice)",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Mud never killed no one, did it?",
+      "description": "At a crossroads, to the left a narrow pass through the hills. to the right a mudbath",
+      "reward": "1 levelup, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "The narrow pass",
+          "description": "BQ: Baddie pts\r\ncombat takes place in 1 lane, enemies come in 1 by 1 starting on melee space. gearlocs start with 2 the rest joins if someone dies and come in at the ranged space.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 1
+        },
+        {
+          "title": "The mudbath",
+          "description": "BQ: Baddie pts\r\nEach gearloc has -1 dex. Before anyone starts moving roll a dice. on 1-3 you cant move this turn.",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "A prickly encounter",
+      "description": "You find a treasure map close to its goal in the thicket up ahead.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 2,
+      "options": [
+        {
+          "title": "Follow the map",
+          "description": "BQ: Baddie pts\r\nAdd a 20pts baddie on top of BQ",
+          "type": "Fight",
+          "reward": "1 trove loot each, 1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Set fire to the thicket",
+          "description": "BQ: Baddie pts\r\nAdd a 20pts baddie on top of BQ\r\nAt the end of every round all baddies gain 2 true damage.",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Our ducks in a row",
+      "description": "You find a farmer in need of help with rats in his basement.",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Help the farmer",
+          "description": "Place a 1xgearlocs + 1 rat on all enemy spaces starting in the melee spaces.\r\nPlace gearlocs on their start spaces.\r\nRoll a D6 to determine the HP of each rat.\r\nYou have 1 round to kill all but 1 rat you gain a map from the farmer. Shuffle the special encounter ebonite doorway in the deck.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Never trust a dancer in the woods",
+      "description": "You got caught in the woods by dancers. They tied your hands.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Attempt an escape",
+          "description": "BQ: Baddie pts\r\nEveryone preforms a lockpick 3L-4T-5F-2T\r\nif you unlock locks equal to party size enemies gain surprise.\r\nif you fail to unlock enough everyone loses 2 hp and preform the other choice",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Fight with hands behind your back",
+          "description": "BQ: Baddie pts\r\nYou cant use your dice value in your attack stat this fight. (printed value can be used)",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Caution",
+      "description": "A huge landslide blocks the path ahead",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [
+        {
+          "title": "Blast it open!",
+          "description": "Place all gearlocs on the map in the ranged spots. then place 2 stacks of 3 HP tokens in front of each gearloc on the enemy spaces. you get 2 explosives per gearloc. a explosive has 2 attack dice. choose where to place explosives and how many. Deal the damage to the stack and half as much rounded down to adjacent spaces.\r\nif succeeded you succeed.",
+          "type": "Encounter",
+          "reward": "2 levelups",
+          "progressPoints": 1
+        },
+        {
+          "title": "You failed.",
+          "description": "Choose this if you fail",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Finally open skies",
+      "description": "You finally get out of a forest. But you are attacked.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Fight in open field",
+          "description": "BQ: Baddie pts\r\nYour party cannot use defense dice",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Move back into the forest and fight",
+          "description": "BQ: Baddie pts\r\nYour party cannot roll anything other then defense dice for the first 2 rounds.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "The mystery in the mountain",
+      "description": "You find a cave and a hole in the mountains",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 2,
+      "options": [
+        {
+          "title": "Go into the cave",
+          "description": "BQ: Baddie pts\r\nAdd 6 pts to the BQ then a 1pt baddie for every gearloc in the party to the bottom of BQ",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Look into the hole",
+          "description": "Add a 5pt baddie for each gearloc to the bottom of the BQ.",
+          "type": "Fight",
+          "reward": "1 trove loot each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Like pigs to the slaughter",
+      "description": "You come upon a road sign. \r\nLEFT fur Fun\r\nRIGHT fur Bad Things",
+      "reward": "1 levelup, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "FUN",
+          "description": "BQ: Baddie pts\r\nFor every baddie with 5 or more HP that enters the battle add a 1pt baddie to the bottom of BQ",
+          "type": "Fight",
+          "reward": "2 levelups",
+          "progressPoints": 0
+        },
+        {
+          "title": "Bad things",
+          "description": "BQ: Baddie pts",
+          "type": "Fight",
+          "reward": "1 trove loot",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Spread to thin",
+      "description": "A merchant village gets attacked in the distance but you already have a group of enemies here with you.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Save them all!",
+          "description": "BQ: Baddie pts\r\nParty 1-2: Add two 1pt baddies and a 5pt baddie to the top of the BQ\r\nParty 3-4: Add three 5pt baddies to the top of the BQ",
+          "type": "Fight",
+          "reward": "1 trove loot each",
+          "progressPoints": 0
+        },
+        {
+          "title": "Save ourselfs!",
+          "description": "BQ: Baddie pts\r\nParty 1-2: Add two 1pt baddies to the top of the BQ\r\nParty 3-4: Add two 5pt baddies to the top of the BQ\r\nIf an enemy enters the fight they take 2 damage.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "A stump in the road",
+      "description": "You find a large hollow tree stump. The stump contains a golden head on a pressure plate.",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Grab it and go",
+          "description": "BQ: Baddie pts\r\nChoose a number 1-6\r\nRoll a D6, if you roll above the number you choose draw loot equal to the number chosen.\r\nthen add the chosen amount as pts to the BQ.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "A Bold challenge",
+      "description": "A big man stands on the road. It shouts choose your champion then die!",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Accept the challenge",
+          "description": "BQ: Baddie pts\r\nThis fight happens as 1 on 1s. place 1 enemy and 1 gearloc on the map. Start the fight and if 1 dies replace it.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Ignore the challenge",
+          "description": "BQ: Baddie pts\r\nParty 1-2: Add 4pts to the BQ\r\nParty 3-4: Add 8pts to the BQ",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Lights out",
+      "description": "You try to raid a camp nearby during the dark. Turn of their light and loot their camp.",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Take out laterns",
+          "description": "Roll a enemy initiative dice for each gearloc. Then every gearloc chooses a initiative dice and tries to roll higher with their own initiative dice. every success gives 1 loot card.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Objects may appear farther...",
+      "description": "you see an enemy scout in the distance.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Snipe it",
+          "description": "BQ: Baddie pts\r\n1 gearloc rolls X attack dice.\r\nThe amount of dice rolled are exhausted during battle for that gearloc.\r\nif you roll\r\n2+ DMG subtract 2pts from BQ\r\n0-1 DMG choose the other choice in addition to this one.",
+          "type": "Fight",
+          "reward": "1 loot each",
+          "progressPoints": 0
+        },
+        {
+          "title": "Let him go",
+          "description": "BQ: Baddie pts\r\nAt the end of round 2-5 add a 1pt baddie to the bottom of BQ",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Fire in the sky",
+      "description": "You walk into a ambush in a clearing in the woods. They have a dragon!",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Dragon focus it!",
+          "description": "BQ: Baddie pts\r\nParty 1-2: Add a 5pt dragon to the top of the BQ\r\nParty 3-4: Add a 20pt dragon to the top of the BQ\r\nIn round 1 only ranged gearlocs take their turn. (skip all other baddies and gearlocs)",
+          "type": "Fight",
+          "reward": "1 Levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Move into the woods",
+          "description": "BQ: Baddie pts\r\nat the start of every turn all gearlocs gain 1 true damage.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Something shiny",
+      "description": "You spot 2 scouts in the distance they did not see you they move towards a large campfire.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Wait till nightfall",
+          "description": "BQ: Baddie pts\r\nAdd 2D6 to the baddie pts.\r\nAll enemies are surprised",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Follow them and ambush now!",
+          "description": "Fight 2 5pt baddies now\r\n\r\nthen after fight BQ: Baddie pts\r\nbut substract 8 pts from the total.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Free trade",
+      "description": "You come across a mohlnor army",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Bribe them",
+          "description": "Discard loot cards equal to the party size.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Follow and pickpocket them",
+          "description": "Shuffle special encounter Mohlnor Traders into the deck",
+          "type": "Encounter",
+          "reward": "1 loot each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Blinded by the lights",
+      "description": "You run from an ambush and hide in a cave but there is all kinds of shiny stuff here.",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Take it",
+          "description": "Take the loot",
+          "type": "Encounter",
+          "reward": "2 loot cards",
+          "progressPoints": 0
+        },
+        {
+          "title": "Look for the best of the best",
+          "description": "Look for the best loot",
+          "type": "Encounter",
+          "reward": "2 trove loot",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Friend or foe its all the same",
+      "description": "Finally a normal fight!",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Focus on the fight",
+          "description": "BQ: Baddie pts",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Focus on the loot",
+          "description": "BQ: Baddie pts\r\nafter the fight draw 2 loot cards and keep one when drawing loot.",
+          "type": "Fight",
+          "reward": "1 loot each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Friend or foe its all the same",
+      "description": "Finally a normal fight!",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Focus on the fight",
+          "description": "BQ: Baddie pts",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Focus on the loot",
+          "description": "BQ: Baddie pts\r\nafter the fight draw 2 loot cards and keep one when drawing loot.",
+          "type": "Fight",
+          "reward": "1 loot each",
+          "progressPoints": 0
+        }
+      ]
+    }
+  ]
+}

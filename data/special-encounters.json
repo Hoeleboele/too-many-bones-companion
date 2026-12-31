@@ -1,0 +1,26 @@
+{
+  "name": "Special encounters",
+  "cards": [
+    {
+      "title": "Mohlnor Aid",
+      "description": "Temporary special encounter. Replace this card with the Mohlnor aid encounter.",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [{ "title": "Seek their help", "description": "Resolve this special encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "Ebonite Doorway",
+      "description": "Temporary special encounter. Replace this card with the Ebonite doorway encounter.",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [{ "title": "Explore the doorway", "description": "Resolve this special encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "Mohlnor Traders",
+      "description": "Temporary special encounter. Replace this card with the Mohlnor traders encounter.",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [{ "title": "Meet the traders", "description": "Resolve this special encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    }
+  ]
+}

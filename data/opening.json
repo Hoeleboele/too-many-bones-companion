@@ -1,0 +1,26 @@
+{
+  "name": "Opening encounters",
+  "cards": [
+    {
+      "title": "The Journey Begins",
+      "description": "Your party sets out from Obendar. Replace this with the first opening encounter.",
+      "reward": null,
+      "progressPoints": 1,
+      "options": [{ "title": "Set out", "description": "Resolve this opening encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "Into the Wild",
+      "description": "The road takes you deeper into Daelore. Replace this with the second opening encounter.",
+      "reward": null,
+      "progressPoints": 1,
+      "options": [{ "title": "Press onward", "description": "Resolve this opening encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "The Road Ahead",
+      "description": "Your adventure is underway. Replace this with the third opening encounter.",
+      "reward": null,
+      "progressPoints": 1,
+      "options": [{ "title": "Continue the journey", "description": "Resolve this opening encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    }
+  ]
+}

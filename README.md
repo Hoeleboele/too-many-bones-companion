@@ -1,0 +1,20 @@
+# Encounter Companion
+
+A static Too Many Bones encounter companion. Run `node serve.mjs` from the repository root and open `http://127.0.0.1:8765/`. Set the `PORT` environment variable to use a different port. JavaScript modules and JSON loading do not work reliably when opening the HTML file directly.
+
+## Editing adventure data
+
+- `data/bosses.json` contains boss names, day limits, required progress, paths to their encounter decks, and boss encounter cards. The included boss is temporary.
+- `data/opening.json` contains exactly three opening cards, in their fixed draw order. The included cards are temporary.
+- `data/special-encounters.json` contains the special encounters available to add during play. The included cards are temporary. A selected card is removed from this pool for the current adventure.
+- `data/decks/base-set.json` is a copy of the supplied base deck. Replace or update this copy when the deck changes. Add other deck JSON files to this directory and refer to them from a boss's `deck` field.
+
+Deck files use the same `name` and `cards` format as the desktop deck editor. A card and its chosen option award their progress together only when the encounter succeeds. Reward descriptions are shown for the players to apply themselves. A boss's day limit determines the initial deck size: three opening cards, its boss cards, and enough randomly selected cards from its linked deck to fill the remaining days. Special encounters added later do not extend the deadline.
+
+An adventure is saved in browser local storage on the current device. It is not synchronized across browsers or devices. Starting a new adventure clears that saved game.
+
+## GitHub Pages
+
+Set **Settings > Pages > Build and deployment > Source** to **GitHub Actions**. The workflow publishes the app on pushes to `main` and can also be started manually. Change the branch in `.github/workflows/deploy-web.yml` if the default branch has a different name.
+
+Run the game logic tests with `node --test game.test.mjs`.

@@ -1,0 +1,29 @@
+{
+  "bosses": [
+    {
+      "id": "placeholder-tyrant",
+      "name": "The Nameless Tyrant",
+      "subtitle": "A temporary adversary",
+      "dayLimit": 8,
+      "requiredProgress": 5,
+      "deck": "data/decks/base-set.json",
+      "bossCards": [
+        {
+          "title": "The Tyrant's Trail",
+          "description": "A sign of the Tyrant lies ahead. Replace this placeholder with a boss encounter.",
+          "reward": null,
+          "progressPoints": 1,
+          "options": [
+            {
+              "title": "Follow the trail",
+              "description": "Resolve the boss encounter using your own rules.",
+              "type": "Encounter",
+              "reward": null,
+              "progressPoints": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
