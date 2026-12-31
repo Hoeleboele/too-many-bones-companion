@@ -1,23 +1,71 @@
 {
   "bosses": [
     {
-      "id": "placeholder-tyrant",
-      "name": "The Nameless Tyrant",
-      "subtitle": "A temporary adversary",
-      "dayLimit": 8,
-      "requiredProgress": 5,
+      "id": "Mulmesh",
+      "name": "Mulmesh",
+      "subtitle": "Once human, now worgen",
+      "dayLimit": 9,
+      "requiredProgress": 6,
       "deck": "data/decks/base-set.json",
       "bossCards": [
         {
-          "title": "The Tyrant's Trail",
-          "description": "A sign of the Tyrant lies ahead. Replace this placeholder with a boss encounter.",
+          "title": "The scent of a gearloc",
+          "description": "You are being followed by something but you dont know what.",
           "reward": null,
+          "progressPoints": 0,
+          "reshuffleAfterResolution": true,
+          "options": [
+            {
+              "title": "Scent",
+              "description": "Search your active stack for the first beast type and place it on the boss encounter card.\r\nParty 1-2: Search for 1pt baddie\r\nParty 3-4: Search for 5pt baddie\r\nIf not found search the defeated stack\r\nAfter searching shuffle the baddies.\r\nThen shuffle this card back into the encounter deck",
+              "type": "Encounter",
+              "reward": null,
+              "progressPoints": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Marrow",
+      "name": "Marrow",
+      "subtitle": "Undefeated orc",
+      "dayLimit": 12,
+      "requiredProgress": 10,
+      "deck": "data/decks/base-set.json",
+      "bossCards": [
+        {
+          "title": "Getting out of hand",
+          "description": "You see 2 small groups of orcs making camps there is no way around...",
+          "reward": "2 levelups, 1 loot each",
           "progressPoints": 1,
           "options": [
             {
-              "title": "Follow the trail",
-              "description": "Resolve the boss encounter using your own rules.",
-              "type": "Encounter",
+              "title": "This is gonna hurt",
+              "description": "BQ: Baddie pts\r\nCreate the BQ with as many orcs as possible. (first active then defeated stack)\r\nFor the first 3 rounds of battle defeated orcs go back to the bottom of the BQ",
+              "type": "Fight",
+              "reward": null,
+              "progressPoints": 0
+            }
+          ]
+        },
+        {
+          "title": "Marrows Civil war",
+          "description": "Before you the war unfolds between the kobolds and bogs.\r\nPick a side in this war now!",
+          "reward": "2 levelups, 1 loot each",
+          "progressPoints": 1,
+          "options": [
+            {
+              "title": "Help the kobolds",
+              "description": "BQ: Baddie pts\r\nCreate  BQ using only bog type Baddies (first active then defeated).\r\nremove all bog enemies from the game after the fight.",
+              "type": "Fight",
+              "reward": null,
+              "progressPoints": 0
+            },
+            {
+              "title": "Help the bogs",
+              "description": "BQ: Baddie pts\r\nCreate  BQ using only bog type Baddies (first active then defeated).\r\nremove all scales enemies from the game after the fight.",
+              "type": "Fight",
               "reward": null,
               "progressPoints": 0
             }

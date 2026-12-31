@@ -2,25 +2,71 @@
   "name": "Opening encounters",
   "cards": [
     {
-      "title": "The Journey Begins",
-      "description": "Your party sets out from Obendar. Replace this with the first opening encounter.",
+      "title": "Leaving obendar",
+      "description": "You can do 1 more thing before leaving obendar",
       "reward": null,
       "progressPoints": 1,
-      "options": [{ "title": "Set out", "description": "Resolve this opening encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+      "options": [
+        {
+          "title": "Self improve",
+          "description": "Squeeze in some last minute self improvement",
+          "type": "Encounter",
+          "reward": "2 levelups",
+          "progressPoints": 0
+        },
+        {
+          "title": "Shake down a peddler",
+          "description": "When drawing treasure this turn draw 2 and keep 1",
+          "type": "Encounter",
+          "reward": "1 levelup, 1 loot each",
+          "progressPoints": 0
+        }
+      ]
     },
     {
-      "title": "Into the Wild",
-      "description": "The road takes you deeper into Daelore. Replace this with the second opening encounter.",
-      "reward": null,
+      "title": "Hardly out the gate",
+      "description": "You step outside the gate and get attacked!",
+      "reward": "1 levelup, 1 loot each",
       "progressPoints": 1,
-      "options": [{ "title": "Press onward", "description": "Resolve this opening encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+      "options": [
+        {
+          "title": "Shout to the guards they should help!",
+          "description": "BQ: Baddie pts.\r\nAt the start of each round deal 1 true damage to all enemies.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Shout to the guards to stay put!",
+          "description": "BQ: Baddie pts.",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        }
+      ]
     },
     {
-      "title": "The Road Ahead",
-      "description": "Your adventure is underway. Replace this with the third opening encounter.",
+      "title": "Crossing sibron",
+      "description": "You see the first town in the distance. They dont like gearlocs there.",
       "reward": null,
       "progressPoints": 1,
-      "options": [{ "title": "Continue the journey", "description": "Resolve this opening encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+      "options": [
+        {
+          "title": "Sneak through it",
+          "description": "All players roll a D6\r\n1-2: The next encounter will be the first available tyrant encounter in the deck.",
+          "effect": "next-tyrant-on-roll",
+          "type": "Encounter",
+          "reward": "1 levelup",
+          "progressPoints": 1
+        },
+        {
+          "title": "Ask Mohlnor to help you around it over the river",
+          "description": "Shuffle the Mohlnor Traders special encounter into the deck.",
+          "type": "Encounter",
+          "reward": "1 trove loot each",
+          "progressPoints": 0
+        }
+      ]
     }
   ]
 }

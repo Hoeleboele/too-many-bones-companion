@@ -1,4 +1,4 @@
-import { SAVE_VERSION, addSpecialEncounter, advanceDay, bossAvailable, createGame, resolveEncounter } from './game.mjs';
+import { SAVE_VERSION, addSpecialEncounter, advanceDay, bossAvailable, createGame, identifyTyrantEncounters, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
 
 const root = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -43,6 +43,10 @@ function restore() {
     if (stored?.version === SAVE_VERSION && stored.boss && Array.isArray(stored.deck) &&
         Array.isArray(stored.specialCards) && Number.isInteger(stored.day) && stored.deck[stored.day - 1]) {
       game = stored;
+      const boss = bosses.find(boss => boss.name === game.boss.name);
+      identifyTyrantEncounters(game, boss);
+      if (restoreTyrantReshuffles(game, boss)) save();
+      restoreOpeningEffects(game, openingCards);
       page = Number.isInteger(game.viewPage) ? game.viewPage : 0;
       selectedOption = game.selectedOption;
     }
@@ -109,7 +113,7 @@ function renderGame() {
       </section>
       <aside class="game-aside">
         <section class="side-section rewards"><div class="side-heading">${icon('gem')} <span>ENCOUNTER REWARDS</span></div><div class="reward-row"><span>Progress</span><strong>+${Number(card.progressPoints) || 0}${rewardPreview && Number(rewardPreview.progressPoints) ? ` <small>+ ${Number(rewardPreview.progressPoints)} option</small>` : ''}</strong></div><div class="reward-row"><span>Reward</span><strong>${escape(card.reward || 'None')}</strong></div>${rewardPreview ? `<div class="reward-row"><span>${option ? 'Viewed option reward' : 'Option reward'}</span><strong>${escape(rewardPreview.reward || 'None')}</strong></div>` : ''}</section>
-        <section class="side-section resolution"><div class="side-heading">${icon('flag')} <span>ENCOUNTER STATUS</span></div>${game.resolved ? `<div class="resolved-label">${icon(game.outcome === 'success' ? 'check-circle-2' : 'circle-x')} ${game.outcome === 'success' ? 'Encounter succeeded' : 'Encounter failed'}</div><p>${escape(options[game.selectedOption]?.title || '')}</p>` : chosen ? `<div class="selected-label">SELECTED OPTION</div><strong class="selected-title">${escape(chosen.title)}</strong><p>Record the outcome when your encounter is complete.</p><div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button outline" data-action="resolve-failure">${icon('x')} Failed</button></div>` : '<p class="muted">Choose an option to resolve this encounter.</p>'}</section>
+        <section class="side-section resolution"><div class="side-heading">${icon('flag')} <span>ENCOUNTER STATUS</span></div>${game.resolved ? `<div class="resolved-label">${icon(game.outcome === 'success' ? 'check-circle-2' : 'circle-x')} ${game.outcome === 'success' ? 'Encounter succeeded' : 'Encounter failed'}</div><p>${escape(options[game.selectedOption]?.title || '')}</p>` : chosen ? `<div class="selected-label">SELECTED OPTION</div><strong class="selected-title">${escape(chosen.title)}</strong><p>Record the outcome when your encounter is complete.</p><div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button outline" data-action="resolve-failure">${icon('x')} Failed</button></div>` : '<p class="muted">Choose an option to resolve this encounter.</p>'}${chosen?.effect === 'next-tyrant-on-roll' && !game.result ? `<label class="roll-confirmation"><input type="checkbox" data-action="next-tyrant-roll" ${game.nextTyrantOnRoll ? 'checked' : ''}><span>A player rolled 1–2. Draw the first available Tyrant encounter next.</span></label>${!game.tyrantEncountersIdentified ? '<p>Tyrant encounters could not be identified in this saved adventure.</p>' : ''}` : ''}</section>
         <section class="side-section journey"><div class="side-heading">${icon('route')} <span>THE ROAD AHEAD</span></div><div class="journey-status"><span class="status-dot ${ready ? 'ready' : ''}"></span>${label}</div>${game.result ? '<p>Your journey has come to an end.</p>' : deadline && !ready ? '<p>The deadline has passed before you reached the required progress.</p>' : ready ? '<p>You have enough progress to face your Tyrant.</p>' : `<p>${plural(Math.max(0, game.boss.dayLimit - game.day), 'day')} remaining after today.</p>`}
           ${ready ? `<button class="button boss-button wide" data-action="boss">${icon('swords')} Face the Tyrant</button>` : ''}
           ${!game.result && !deadline ? `<button class="button primary wide" data-action="advance" ${!game.resolved ? 'disabled' : ''}>DRAW NEXT DAY ${icon('arrow-right')}</button>` : ''}
@@ -159,8 +163,13 @@ root.addEventListener('click', async event => {
       game.viewPage = page;
       save();
     } else if (action === 'select') {
-      selectedOption = Number(button.dataset.index);
+      const nextOption = Number(button.dataset.index);
+      if (selectedOption !== nextOption) game.nextTyrantOnRoll = false;
+      selectedOption = nextOption;
       game.selectedOption = selectedOption;
+      save();
+    } else if (action === 'next-tyrant-roll') {
+      setNextTyrantOnRoll(game, button.checked);
       save();
     }
     else if (action === 'resolve-success' || action === 'resolve-failure') {
@@ -190,6 +199,7 @@ root.addEventListener('click', async event => {
   } catch (error) {
     showNotice(error.message || 'Something went wrong.');
     if (action === 'start') button.disabled = false;
+    if (action === 'next-tyrant-roll') button.checked = !!game.nextTyrantOnRoll;
   }
 });
 

@@ -4,12 +4,16 @@ A static Too Many Bones encounter companion. Run `node serve.mjs` from the repos
 
 ## Editing adventure data
 
-- `data/bosses.json` contains boss names, day limits, required progress, paths to their encounter decks, and boss encounter cards. The included boss is temporary.
+- `data/bosses.json` contains boss names, day limits, required progress, paths to their encounter decks, and boss encounter cards. Set `reshuffleAfterResolution` to `true` on a boss card that must return to the encounter deck after resolution.
 - `data/opening.json` contains exactly three opening cards, in their fixed draw order. The included cards are temporary.
 - `data/special-encounters.json` contains the special encounters available to add during play. The included cards are temporary. A selected card is removed from this pool for the current adventure.
 - `data/decks/base-set.json` is a copy of the supplied base deck. Replace or update this copy when the deck changes. Add other deck JSON files to this directory and refer to them from a boss's `deck` field.
 
 Deck files use the same `name` and `cards` format as the desktop deck editor. A card and its chosen option award their progress together only when the encounter succeeds. Reward descriptions are shown for the players to apply themselves. A boss's day limit determines the initial deck size: three opening cards, its boss cards, and enough randomly selected cards from its linked deck to fill the remaining days. Special encounters added later do not extend the deadline.
+
+Mulmesh's encounter is shuffled into the undrawn deck after either outcome and can appear again. This does not extend the day limit. Matching Mulmesh cards in existing saved adventures also receive this rule.
+
+For the "Sneak through it" option, roll physical dice and check the confirmation if a player rolls 1–2. The first remaining Tyrant encounter is drawn next, regardless of the encounter outcome. If none remains, clear the confirmation to continue. Adventures already saved retain their original encounter cards; updated opening cards appear in new adventures. The roll confirmation is also added to matching saved copies of this option.
 
 An adventure is saved in browser local storage on the current device. It is not synchronized across browsers or devices. Starting a new adventure clears that saved game.
 
