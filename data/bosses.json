@@ -3,6 +3,7 @@
     {
       "id": "Mulmesh",
       "name": "Mulmesh",
+      "portrait": 0,
       "subtitle": "Once human, now worgen",
       "dayLimit": 9,
       "requiredProgress": 6,
@@ -29,6 +30,7 @@
     {
       "id": "Marrow",
       "name": "Marrow",
+      "portrait": 1,
       "subtitle": "Undefeated orc",
       "dayLimit": 12,
       "requiredProgress": 10,
@@ -72,6 +74,15 @@
           ]
         }
       ]
-    }
+    },
+    { "id": "Goblin King", "name": "Goblin king", "portrait": 2, "bossCards": [] },
+    { "id": "Duster", "name": "Duster", "portrait": 3, "bossCards": [] },
+    { "id": "Kendrick", "name": "Kendrick", "portrait": 4, "bossCards": [] },
+    { "id": "Drellen Paleface", "name": "Drellen paleface", "portrait": 5, "bossCards": [] },
+    { "id": "Nom", "name": "Nom", "portrait": 6, "bossCards": [] },
+    { "id": "Barnacle", "name": "Barnacle", "portrait": 7, "bossCards": [] },
+    { "id": "Kollossum", "name": "Kollossum", "portrait": 8, "bossCards": [] },
+    { "id": "Nobulous", "name": "Nobulous", "portrait": 9, "bossCards": [] },
+    { "id": "Vol'Kesh", "name": "Vol'Kesh", "portrait": 10, "bossCards": [] }
   ]
 }

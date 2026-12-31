@@ -1,4 +1,4 @@
-import { SAVE_VERSION, addSpecialEncounter, advanceDay, bossAvailable, createGame, identifyTyrantEncounters, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
+import { SAVE_VERSION, addSpecialEncounter, advanceDay, bossAvailable, createGame, identifyTyrantEncounters, isBossPlayable, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
 
 const root = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -56,27 +56,35 @@ function restore() {
 }
 
 function renderSetup() {
+  const firstPlayable = bosses.findIndex(isBossPlayable);
   root.innerHTML = `
     <div class="section-heading"><div><div class="eyebrow"><span></span> A NEW ADVENTURE</div><h1>CHOOSE YOUR TYRANT<span class="heading-dot">.</span></h1><p>Every journey starts with a worthy adversary.</p></div><div class="heading-index">01 <span>/</span> THE SETUP</div></div>
     <section class="setup-layout">
       <div class="setup-main">
-        <div class="panel-label"><span>THE ADVERSARY</span><span>${plural(bosses.length, 'TYRANT')}</span></div>
+        <div class="panel-label"><span>THE ADVERSARY</span><span>${plural(bosses.length, 'TYRANT', 'TYRANTS')}</span></div>
         <div class="setup-title-row"><div><div class="overline">CHOOSE WHO AWAITS</div><h2>Choose a boss</h2></div><span class="emblem">${icon('swords')}</span></div>
-        <label class="field-label" for="boss-select">TYRANT</label>
-        <div class="select-wrap"><select id="boss-select">${bosses.map((boss, index) => `<option value="${index}">${escape(boss.name)}</option>`).join('')}</select>${icon('chevron-down')}</div>
+        <fieldset class="boss-selection"><legend class="field-label">TYRANT</legend><div class="boss-grid">${bosses.map((boss, index) => {
+          const available = isBossPlayable(boss);
+          const portrait = Number.isInteger(boss.portrait) && boss.portrait >= 0 && boss.portrait <= 10 ? ` data-portrait="${boss.portrait}"` : '';
+          return `<label class="boss-tile${available ? '' : ' unavailable'}"><input type="radio" name="boss" value="${index}" ${index === firstPlayable ? 'checked' : ''} ${available ? '' : 'disabled'}><span class="boss-tile-content"><span class="boss-portrait"${portrait} aria-hidden="true"></span><span class="boss-tile-info"><strong>${escape(boss.name)}</strong><small>${available ? 'AVAILABLE' : 'COMING SOON'}</small></span></span></label>`;
+        }).join('')}</div></fieldset>
         <div id="boss-details"></div>
         <label class="setup-deck-option"><input id="include-tyrant-encounters" type="checkbox" checked><span><strong>Include Tyrant encounters</strong><small>When unchecked, replace them with random encounters from this Tyrant's deck.</small></span></label>
-        <button class="button primary wide" data-action="start">BEGIN ADVENTURE ${icon('arrow-right')}</button>
+        <button class="button primary wide" data-action="start" ${firstPlayable === -1 ? 'disabled' : ''}>BEGIN ADVENTURE ${icon('arrow-right')}</button>
       </div>
       <aside class="setup-aside"><div class="aside-number">01</div><div class="overline">THE LONG ROAD</div><h2>One day.<br>One encounter.</h2><p>Build your party, follow the trail, and collect enough progress to face your Tyrant.</p><div class="aside-rule"></div><span>THE STORY IS YOURS TO TELL</span></aside>
     </section>`;
-  const select = root.querySelector('#boss-select');
-  select.addEventListener('change', updateBossDetails);
+  root.querySelector('.boss-selection').addEventListener('change', updateBossDetails);
   updateBossDetails();
 }
 
 function updateBossDetails() {
-  const boss = bosses[Number(root.querySelector('#boss-select').value)];
+  const selection = root.querySelector('input[name="boss"]:checked');
+  if (!selection) {
+    root.querySelector('#boss-details').innerHTML = '<p class="boss-subtitle">No Tyrants are available yet.</p>';
+    return;
+  }
+  const boss = bosses[Number(selection.value)];
   root.querySelector('#boss-details').innerHTML = `<p class="boss-subtitle">${escape(boss.subtitle || 'Your next adversary')}</p><div class="setup-stats"><div><span>TIME LIMIT</span><strong>${escape(boss.dayLimit)} <small>DAYS</small></strong></div><div><span>PROGRESS NEEDED</span><strong>${escape(boss.requiredProgress)} <small>POINTS</small></strong></div></div>`;
 }
 
@@ -148,7 +156,9 @@ root.addEventListener('click', async event => {
   try {
     if (action === 'start') {
       button.disabled = true;
-      const boss = bosses[Number(root.querySelector('#boss-select').value)];
+      const selection = root.querySelector('input[name="boss"]:checked');
+      const boss = selection ? bosses[Number(selection.value)] : null;
+      if (!isBossPlayable(boss)) throw new Error('Choose an available Tyrant first.');
       const includeTyrantEncounters = root.querySelector('#include-tyrant-encounters').checked;
       const deck = await loadJson(boss.deck);
       game = createGame(boss, openingCards, deck.cards, specialCards, Math.random, { includeTyrantEncounters });

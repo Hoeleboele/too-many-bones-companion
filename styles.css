@@ -40,7 +40,7 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .section-heading p { color: var(--muted); font-size: 13px; margin-top: 9px; }
 .heading-index { color: #b4c3c4; font: 600 10px 'DM Sans', sans-serif; white-space: nowrap; }
 .heading-index span { color: var(--orange); padding: 0 5px; }
-.setup-layout { display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 18px; }
+.setup-layout { display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 18px; align-items: start; }
 .setup-main, .setup-aside, .encounter-panel, .game-aside, .bottom-bar { border: 1px solid var(--line); background: linear-gradient(145deg, #263943, var(--paper) 60%); box-shadow: 0 10px 24px rgba(0, 0, 0, .22), inset 0 0 0 3px rgba(194, 173, 125, .06); }
 .setup-main { padding: 22px 26px 26px; }
 .panel-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #b1c1c5; padding-bottom: 16px; border-bottom: 1px solid #52616a; letter-spacing: .08em; }
@@ -52,9 +52,33 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .setup-title-row h2, .modal h2 { font: 600 23px/1.2 'Cinzel', Georgia, serif; margin-top: 6px; }
 .emblem { width: 44px; height: 44px; display: grid; place-items: center; background: #344852; border: 1px solid #777966; color: var(--orange); }
 .field-label { display: block; color: #c1cdca; margin-bottom: 9px; }
-.select-wrap { position: relative; }
-.select-wrap select { width: 100%; height: 48px; appearance: none; border: 1px solid #73818a; border-radius: 0; padding: 0 43px 0 14px; color: var(--ink); background: #15252d; font-weight: 700; font-size: 14px; }
-.select-wrap > svg { position: absolute; right: 14px; top: 15px; pointer-events: none; color: #dfc395; }
+.boss-selection { border: 0; padding: 0; margin: 0; min-width: 0; }
+.boss-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.boss-tile { position: relative; display: block; min-width: 0; cursor: pointer; }
+.boss-tile input { position: absolute; opacity: 0; }
+.boss-tile-content { display: block; height: 100%; border: 1px solid #52616a; background: #15252d; transition: border-color .15s, background .15s; }
+.boss-tile input:checked + .boss-tile-content { border-color: #e8b979; box-shadow: inset 0 0 0 1px #e8b979; background: #2c4148; }
+.boss-tile input:focus-visible + .boss-tile-content { outline: 3px solid #f4c985; outline-offset: 3px; }
+.boss-tile:not(.unavailable):hover .boss-tile-content { border-color: #e8b979; }
+.boss-tile.unavailable { cursor: default; }
+.boss-portrait { display: block; width: 100%; aspect-ratio: 300 / 230; background-color: #31424a; background-repeat: no-repeat; background-size: 448% 328.7%; }
+.boss-portrait[data-portrait] { background-image: url('Bosses2.png'); }
+.boss-portrait[data-portrait="0"] { background-position: 1.9% 3.4%; }
+.boss-portrait[data-portrait="1"] { background-position: 34% 3.4%; }
+.boss-portrait[data-portrait="2"] { background-position: 66.1% 3.4%; }
+.boss-portrait[data-portrait="3"] { background-position: 98.2% 3.4%; }
+.boss-portrait[data-portrait="4"] { background-position: 1.9% 50.8%; }
+.boss-portrait[data-portrait="5"] { background-position: 34% 50.8%; }
+.boss-portrait[data-portrait="6"] { background-position: 66.1% 50.8%; }
+.boss-portrait[data-portrait="7"] { background-position: 98.2% 50.8%; }
+.boss-portrait[data-portrait="8"] { background-position: 18% 96.6%; }
+.boss-portrait[data-portrait="9"] { background-position: 49.8% 96.6%; }
+.boss-portrait[data-portrait="10"] { background-position: 81.9% 96.6%; }
+.boss-tile-info { display: flex; flex-direction: column; gap: 5px; padding: 10px; }
+.boss-tile-info strong { color: var(--ink); font: 600 13px/1.3 'Cinzel', Georgia, serif; overflow-wrap: anywhere; }
+.boss-tile-info small { color: #e8b979; font-size: 9px; font-weight: 700; letter-spacing: .05em; }
+.boss-tile input:checked + .boss-tile-content small::after { content: ' · SELECTED'; }
+.boss-tile input:disabled + .boss-tile-content small { color: #b6c4c6; }
 .boss-subtitle { color: var(--muted); font-size: 12px; margin-top: 9px; }
 .setup-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; padding: 18px 0; border-top: 1px solid #52616a; border-bottom: 1px solid #52616a; }
 .setup-stats div { display: flex; flex-direction: column; gap: 7px; }
@@ -182,6 +206,7 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
   h1 { font-size: 27px; }
   .setup-layout, .adventure-layout { grid-template-columns: 1fr; }
   .setup-main { padding: 20px; }
+  .boss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .setup-aside { padding: 23px; }
   .aside-number { position: absolute; right: 20px; top: 22px; font-size: 65px; }
   .setup-aside .overline { margin-top: 0; }

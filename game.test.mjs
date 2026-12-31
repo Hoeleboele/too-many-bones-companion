@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { addSpecialEncounter, advanceDay, bossAvailable, createGame, identifyTyrantEncounters, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
+import { addSpecialEncounter, advanceDay, bossAvailable, createGame, identifyTyrantEncounters, isBossPlayable, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
 
 const card = (title, progressPoints = 1, optionProgress = 0) => ({
   title, description: title, progressPoints,
@@ -183,13 +183,23 @@ test('rejects impossible boss configurations', () => {
   assert.throws(() => createGame({ ...boss, dayLimit: 3 }, opening, [], []));
 });
 
+test('bosses without encounter cards are unavailable even when Tyrant encounters are excluded', () => {
+  const unfinished = { ...boss, bossCards: [] };
+  assert.equal(isBossPlayable(unfinished), false);
+  assert.equal(isBossPlayable(boss), true);
+  assert.throws(() => createGame(unfinished, opening, [card('A'), card('B'), card('C')], [], () => 0, { includeTyrantEncounters: false }), /invalid settings/);
+});
+
 test('bundled adventure data produces playable decks for every boss', async () => {
   const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
   const bosses = (await load('data/bosses.json')).bosses;
   const openingCards = (await load('data/opening.json')).cards;
   const specialCards = (await load('data/special-encounters.json')).cards;
   assert.equal(openingCards.length, 3);
+  assert.equal(new Set(bosses.map(item => item.portrait)).size, bosses.length);
   for (const configuredBoss of bosses) {
+    assert.ok(Number.isInteger(configuredBoss.portrait) && configuredBoss.portrait >= 0 && configuredBoss.portrait <= 10);
+    if (!isBossPlayable(configuredBoss)) continue;
     const encounters = (await load(configuredBoss.deck)).cards;
     const game = createGame(configuredBoss, openingCards, encounters, specialCards);
     assert.equal(game.deck.length, configuredBoss.dayLimit);
