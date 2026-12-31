@@ -106,6 +106,11 @@ h1 { margin-top: 7px; font: 600 36px/1 'Oswald', sans-serif; }
 .card-divider span { height: 1px; background: #d4dfd5; flex: 1; }
 .card-divider i { width: 5px; height: 5px; background: #d38c57; transform: rotate(45deg); }
 .card-description { color: #52635a; font-size: 15px; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+.option-rewards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; padding: 14px 16px; border: 1px solid #dde7df; background: #f8faf7; }
+.option-rewards > div { min-width: 0; }
+.option-rewards span { display: block; color: #829087; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+.option-rewards strong { display: block; color: #344b3e; font-size: 12px; margin-top: 6px; overflow-wrap: anywhere; }
+.option-rewards small { color: #89978d; font-size: 10px; font-weight: 500; }
 .choose-button { margin-top: 26px; }
 .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #edf0ec; padding: 14px 0; }
 .pagination { display: flex; align-items: center; gap: 14px; }
@@ -188,6 +193,7 @@ h1 { margin-top: 7px; font: 600 36px/1 'Oswald', sans-serif; }
   .bottom-bar { padding: 13px; }
 }
 @media (max-width: 380px) {
+  .option-rewards { grid-template-columns: 1fr; }
   .game-aside { display: block; }
   .side-section + .side-section { border-top: 1px solid #e8eee8; }
   .resolution { border-left: 0; padding-left: 0; }
