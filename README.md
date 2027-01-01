@@ -2,11 +2,13 @@
 
 A static Too Many Bones encounter companion. Run `node serve.mjs` from the repository root and open `http://127.0.0.1:8765/`. Set the `PORT` environment variable to use a different port. JavaScript modules and JSON loading do not work reliably when opening the HTML file directly.
 
-Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. Select an option and confirm it to record success or failure. The journey map shows current progress and lets you draw the next card after resolving the encounter; you can also return to the current encounter from the map.
+Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. On touchscreens, you can also swipe across the story text to turn pages. Select an option and confirm it to record success or failure. The journey map shows current progress and lets you draw the next card after resolving the encounter; you can also return to the current encounter from the map.
+
+The map's gear nodes use the supplied `UI.png` sprite sheet; keep it alongside `styles.css` when publishing the app.
 
 ## Editing adventure data
 
-- `data/bosses.json` contains boss names, portrait indexes, day limits, required progress, paths to their encounter decks, and boss encounter cards. Bosses without a linked deck appear as coming soon; bosses with a deck but no Tyrant encounter cards can be played without those cards. The `portrait` index selects a portrait from `Bosses2.png` using the positions defined in `styles.css`. Set `reshuffleAfterResolution` to `true` on a boss card that must return to the encounter deck after resolution.
+- `data/bosses.json` contains boss names, portrait indexes, day limits, required progress, paths to their encounter decks, and boss encounter cards. Bosses without a linked deck appear as coming soon; bosses with a deck but no Tyrant encounter cards can be played without those cards. The `portrait` index selects a portrait from `Bosses2.png` using the positions defined in `styles.css`; index 11 uses `GoblinQueen.png`. Set `reshuffleAfterResolution` to `true` on a boss card that must return to the encounter deck after resolution.
 - `data/opening.json` contains exactly three opening cards, in their fixed draw order. The included cards are temporary.
 - `data/special-encounters.json` contains the special encounters available to add during play. The included cards are temporary. A selected card is removed from this pool for the current adventure.
 - `data/decks/base-set.json` is a copy of the supplied base deck. Replace or update this copy when the deck changes. Add other deck JSON files to this directory and refer to them from a boss's `deck` field.

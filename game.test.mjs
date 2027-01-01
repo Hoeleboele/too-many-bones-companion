@@ -215,7 +215,7 @@ test('bundled adventure data produces playable decks for every boss', async () =
   assert.equal(openingCards.length, 3);
   assert.equal(new Set(bosses.map(item => item.portrait)).size, bosses.length);
   for (const configuredBoss of bosses) {
-    assert.ok(Number.isInteger(configuredBoss.portrait) && configuredBoss.portrait >= 0 && configuredBoss.portrait <= 10);
+    assert.ok(Number.isInteger(configuredBoss.portrait) && configuredBoss.portrait >= 0 && configuredBoss.portrait <= 11);
     if (!isBossPlayable(configuredBoss)) continue;
     const encounters = (await load(configuredBoss.deck)).cards;
     const game = createGame(configuredBoss, openingCards, encounters, specialCards);

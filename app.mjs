@@ -19,6 +19,7 @@ let gameView = 'encounter';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
 const plural = (number, singular, pluralForm = `${singular}s`) => `${number} ${number === 1 ? singular : pluralForm}`;
+const portraitAttribute = portrait => Number.isInteger(portrait) && portrait >= 0 && portrait <= 11 ? ` data-portrait="${portrait}"` : '';
 
 async function loadJson(path) {
   const response = await fetch(path);
@@ -65,7 +66,7 @@ function renderSetup() {
   if (setupBoss === null) setupBoss = firstPlayable;
   const boss = bosses[setupBoss];
   const hasCards = hasTyrantEncounters(boss);
-  const portrait = Number.isInteger(boss?.portrait) && boss.portrait >= 0 && boss.portrait <= 10 ? ` data-portrait="${boss.portrait}"` : '';
+  const portrait = portraitAttribute(boss?.portrait);
   if (setupView === 'landing') {
     root.innerHTML = `
       <section class="setup-main setup-landing">
@@ -90,7 +91,7 @@ function renderSetup() {
         <div class="selection-heading"><div><div class="overline">THE ADVERSARY</div><h1>Choose a boss<span class="heading-dot">.</span></h1></div><button class="button text-button" data-action="cancel-boss">Back</button></div>
         <fieldset class="boss-selection"><legend class="field-label">TYRANT</legend><div class="boss-grid">${bosses.map((boss, index) => {
           const available = isBossPlayable(boss);
-          const portrait = Number.isInteger(boss.portrait) && boss.portrait >= 0 && boss.portrait <= 10 ? ` data-portrait="${boss.portrait}"` : '';
+          const portrait = portraitAttribute(boss.portrait);
           return `<label class="boss-tile${available ? '' : ' unavailable'}"><input type="radio" name="boss" value="${index}" ${index === setupBoss ? 'checked' : ''} ${available ? '' : 'disabled'}><span class="boss-tile-content"><span class="boss-portrait"${portrait} aria-hidden="true"></span><span class="boss-tile-info"><strong>${escape(boss.name)}</strong><small>${available ? (hasTyrantEncounters(boss) ? 'AVAILABLE' : 'AVAILABLE · NO TYRANT CARDS') : 'COMING SOON'}</small></span></span></label>`;
         }).join('')}</div></fieldset>
         <div id="boss-details"></div>
@@ -107,7 +108,7 @@ function updateBossDetails() {
     root.querySelector('#boss-details').innerHTML = '<p class="boss-subtitle">No Tyrants are available yet.</p>';
     return;
   }
-  root.querySelector('#boss-details').innerHTML = `<strong class="boss-detail-name">${escape(boss.name)}</strong><p class="boss-subtitle">${escape(boss.subtitle || 'Your next adversary')}</p><div class="setup-stats"><div><span>TIME LIMIT</span><strong>${escape(boss.dayLimit)} <small>DAYS</small></strong></div><div><span>PROGRESS NEEDED</span><strong>${escape(boss.requiredProgress)} <small>POINTS</small></strong></div></div>`;
+  root.querySelector('#boss-details').innerHTML = `<div class="boss-lore"><strong class="boss-detail-name">${escape(boss.name)}</strong><p class="boss-subtitle">${escape(boss.subtitle || 'Your next adversary')}</p></div><div class="setup-stats"><div><span>TIME LIMIT</span><strong>${escape(boss.dayLimit)} <small>DAYS</small></strong></div><div><span>PROGRESS NEEDED</span><strong>${escape(boss.requiredProgress)} <small>POINTS</small></strong></div></div>`;
 }
 
 function renderGame() {
@@ -122,9 +123,11 @@ function renderGame() {
   const dayPercent = Math.min(100, game.day / game.boss.dayLimit * 100);
   const label = game.result === 'victory' ? 'TYRANT DEFEATED' : game.result === 'defeat' ? 'ADVENTURE ENDED' : deadline && !ready ? 'TIME HAS RUN OUT' : ready ? 'TYRANT AVAILABLE' : 'ADVENTURE IN PROGRESS';
   const steps = Math.max(game.boss.requiredProgress, game.progress);
+  const bossPortrait = bosses.find(boss => boss.name === game.boss.name)?.portrait;
+  const portrait = portraitAttribute(bossPortrait);
   root.innerHTML = `
     <section class="status-strip" aria-label="Adventure status">
-      <div class="status-title"><div><span>YOUR TYRANT</span><strong>${escape(game.boss.name)}</strong></div><button class="button text-button" data-action="reset">${icon('rotate-ccw')} New adventure</button></div>
+      <div class="status-title"><div class="status-boss"><span class="boss-portrait status-portrait"${portrait} aria-hidden="true"></span><div><span>YOUR TYRANT</span><strong>${escape(game.boss.name)}</strong></div></div><button class="button text-button" data-action="reset">${icon('rotate-ccw')} New adventure</button></div>
       <div class="status-meters">
         <div><div class="progress-label"><span>DAY</span><strong>${game.day} <small>/ ${game.boss.dayLimit}</small></strong></div><div class="progress-track"><div style="width:${dayPercent}%"></div></div></div>
         <div><div class="progress-label"><span>PROGRESS</span><strong>${game.progress} <small>/ ${game.boss.requiredProgress}</small></strong></div><div class="progress-track"><div style="width:${progressPercent}%"></div></div></div>
@@ -174,7 +177,7 @@ function renderGame() {
 function renderModal() {
   if (modal === 'resolution') {
     const chosen = game.deck[game.day - 1].options[selectedOption];
-    return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">SELECTED OPTION</div><h2 id="modal-title">${escape(chosen.title)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the outcome when your encounter is complete.</p>${chosen.effect === 'next-tyrant-on-roll' ? `<label class="roll-confirmation"><input type="checkbox" data-action="next-tyrant-roll" ${game.nextTyrantOnRoll ? 'checked' : ''}><span>A player rolled 1–2. Draw the first available Tyrant encounter next.</span></label>${!game.tyrantEncountersIdentified ? '<p>Tyrant encounters could not be identified in this saved adventure.</p>' : ''}` : ''}<div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button outline" data-action="resolve-failure">${icon('x')} Failed</button></div></section></div>`;
+    return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">SELECTED OPTION</div><h2 id="modal-title">${escape(chosen.title)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the outcome when your encounter is complete.</p>${chosen.effect === 'next-tyrant-on-roll' ? `<label class="roll-confirmation"><input type="checkbox" data-action="next-tyrant-roll" ${game.nextTyrantOnRoll ? 'checked' : ''}><span>A player rolled 1–2. Draw the first available Tyrant encounter next.</span></label>${!game.tyrantEncountersIdentified ? '<p>Tyrant encounters could not be identified in this saved adventure.</p>' : ''}` : ''}<div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button failure" data-action="resolve-failure">${icon('x')} Failed</button></div></section></div>`;
   }
   if (modal === 'special') return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">THE ENCOUNTER DECK</div><h2 id="modal-title">Add a special encounter</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Choose an encounter to shuffle into the remaining deck.</p><div class="special-list">${game.specialCards.map((card, index) => `<button class="special-item" data-action="add-special" data-index="${index}"><span><strong>${escape(card.title)}</strong><small>${escape(card.description)}</small></span>${icon('plus')}</button>`).join('')}</div></section></div>`;
   if (modal === 'boss') return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">THE FINAL FIGHT</div><h2 id="modal-title">${escape(game.boss.name)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the result of your Tyrant battle.</p><div class="outcome-buttons"><button class="button success" data-action="victory">${icon('trophy')} Victory</button><button class="button outline" data-action="defeat">${icon('x')} Defeat</button></div></section></div>`;
@@ -183,6 +186,7 @@ function renderModal() {
 
 function render() {
   document.body.classList.toggle('in-game', !!game);
+  document.body.classList.toggle('viewing-map', !!game && gameView === 'map');
   document.body.classList.toggle('selecting-boss', !game && setupView === 'selection');
   if (game) renderGame(); else renderSetup();
   if (window.lucide) {
@@ -287,6 +291,24 @@ root.addEventListener('click', async event => {
     if (action === 'next-tyrant-roll') button.checked = !!game.nextTyrantOnRoll;
   }
 });
+
+let swipeStart = null;
+root.addEventListener('touchstart', event => {
+  swipeStart = null;
+  if (event.target.closest('.reading-area') && event.touches.length === 1) {
+    swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }
+}, { passive: true });
+root.addEventListener('touchend', event => {
+  if (!swipeStart || event.changedTouches.length !== 1) return;
+  const dx = event.changedTouches[0].clientX - swipeStart.x;
+  const dy = event.changedTouches[0].clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) <= Math.abs(dy)) return;
+  const arrow = root.querySelector(dx < 0 ? '.next-arrow' : '.previous-arrow');
+  if (arrow && !arrow.disabled) arrow.click();
+}, { passive: true });
+root.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && modal) {
