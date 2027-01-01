@@ -2,6 +2,8 @@
 
 A static Too Many Bones encounter companion. Run `node serve.mjs` from the repository root and open `http://127.0.0.1:8765/`. Set the `PORT` environment variable to use a different port. JavaScript modules and JSON loading do not work reliably when opening the HTML file directly.
 
+Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. Select an option and confirm it to record success or failure. The journey map shows current progress and lets you draw the next card after resolving the encounter; you can also return to the current encounter from the map.
+
 ## Editing adventure data
 
 - `data/bosses.json` contains boss names, portrait indexes, day limits, required progress, paths to their encounter decks, and boss encounter cards. Bosses with no encounter cards appear as coming soon. The `portrait` index selects a portrait from `Bosses2.png` using the positions defined in `styles.css`. Set `reshuffleAfterResolution` to `true` on a boss card that must return to the encounter deck after resolution.
