@@ -4,7 +4,7 @@ A static Too Many Bones encounter companion. Run `node serve.mjs` from the repos
 
 Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. On touchscreens, you can also swipe across the story text to turn pages. Select an option and confirm it to record success or failure. The journey map shows current progress and lets you draw the next card after resolving the encounter; you can also return to the current encounter from the map.
 
-The map's gear nodes use the supplied `UI.png` sprite sheet. The scalable panel, button, and progress-bar pieces in `assets/ui/` are crops of that sheet; keep both the sheet and those assets when publishing the app.
+The map's gear nodes use the supplied `UI.png` sprite sheet; keep it alongside `styles.css` when publishing the app.
 
 ## Editing adventure data
 
