@@ -10,14 +10,21 @@ export function shuffle(items, random = Math.random) {
 }
 
 export function isBossPlayable(boss) {
+  return typeof boss?.deck === 'string' && boss.deck.trim().length > 0;
+}
+
+export function hasTyrantEncounters(boss) {
   return Array.isArray(boss?.bossCards) && boss.bossCards.length > 0;
 }
 
-export function createGame(boss, openingCards, encounterCards, specialCards, random = Math.random, { includeTyrantEncounters = true } = {}) {
+export function createGame(boss, openingCards, encounterCards, specialCards, random = Math.random, { includeTyrantEncounters = hasTyrantEncounters(boss) } = {}) {
   if (!boss || !Number.isInteger(boss.dayLimit) || boss.dayLimit < openingCards.length ||
       !Number.isInteger(boss.requiredProgress) || boss.requiredProgress < 0 || !isBossPlayable(boss) ||
       typeof includeTyrantEncounters !== 'boolean') {
     throw new Error('The selected boss has invalid settings.');
+  }
+  if (includeTyrantEncounters && !hasTyrantEncounters(boss)) {
+    throw new Error('The selected boss has no Tyrant encounters to include.');
   }
   const tyrantCards = includeTyrantEncounters ? boss.bossCards : [];
   const needed = boss.dayLimit - openingCards.length - tyrantCards.length;

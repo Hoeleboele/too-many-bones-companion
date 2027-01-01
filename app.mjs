@@ -1,4 +1,4 @@
-import { SAVE_VERSION, addSpecialEncounter, advanceDay, bossAvailable, createGame, identifyTyrantEncounters, isBossPlayable, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
+import { SAVE_VERSION, addSpecialEncounter, advanceDay, bossAvailable, createGame, hasTyrantEncounters, identifyTyrantEncounters, isBossPlayable, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
 
 const root = document.querySelector('#app');
 const notice = document.querySelector('#notice');
@@ -64,6 +64,7 @@ function renderSetup() {
   const firstPlayable = bosses.findIndex(isBossPlayable);
   if (setupBoss === null) setupBoss = firstPlayable;
   const boss = bosses[setupBoss];
+  const hasCards = hasTyrantEncounters(boss);
   const portrait = Number.isInteger(boss?.portrait) && boss.portrait >= 0 && boss.portrait <= 10 ? ` data-portrait="${boss.portrait}"` : '';
   if (setupView === 'landing') {
     root.innerHTML = `
@@ -77,7 +78,7 @@ function renderSetup() {
         </div>
         <div id="boss-details"></div>
         <div class="setup-actions">
-          <label class="setup-deck-option"><input id="include-tyrant-encounters" type="checkbox" ${includeTyrantEncounters ? 'checked' : ''}><span><strong>Use Tyrant cards</strong><small>Include Tyrant encounters in the deck.</small></span></label>
+          <label class="setup-deck-option"><input id="include-tyrant-encounters" type="checkbox" ${hasCards && includeTyrantEncounters ? 'checked' : ''} ${hasCards ? '' : 'disabled'}><span><strong>Use Tyrant cards</strong><small>${hasCards ? 'Include Tyrant encounters in the deck.' : 'No Tyrant encounters available for this boss.'}</small></span></label>
           <button class="button primary" data-action="start" ${firstPlayable === -1 ? 'disabled' : ''}>BEGIN ADVENTURE ${icon('arrow-right')}</button>
         </div>
       </section>`;
@@ -90,7 +91,7 @@ function renderSetup() {
         <fieldset class="boss-selection"><legend class="field-label">TYRANT</legend><div class="boss-grid">${bosses.map((boss, index) => {
           const available = isBossPlayable(boss);
           const portrait = Number.isInteger(boss.portrait) && boss.portrait >= 0 && boss.portrait <= 10 ? ` data-portrait="${boss.portrait}"` : '';
-          return `<label class="boss-tile${available ? '' : ' unavailable'}"><input type="radio" name="boss" value="${index}" ${index === setupBoss ? 'checked' : ''} ${available ? '' : 'disabled'}><span class="boss-tile-content"><span class="boss-portrait"${portrait} aria-hidden="true"></span><span class="boss-tile-info"><strong>${escape(boss.name)}</strong><small>${available ? 'AVAILABLE' : 'COMING SOON'}</small></span></span></label>`;
+          return `<label class="boss-tile${available ? '' : ' unavailable'}"><input type="radio" name="boss" value="${index}" ${index === setupBoss ? 'checked' : ''} ${available ? '' : 'disabled'}><span class="boss-tile-content"><span class="boss-portrait"${portrait} aria-hidden="true"></span><span class="boss-tile-info"><strong>${escape(boss.name)}</strong><small>${available ? (hasTyrantEncounters(boss) ? 'AVAILABLE' : 'AVAILABLE · NO TYRANT CARDS') : 'COMING SOON'}</small></span></span></label>`;
         }).join('')}</div></fieldset>
         <div id="boss-details"></div>
         <button class="button primary wide" data-action="confirm-boss" ${firstPlayable === -1 ? 'disabled' : ''}>CONFIRM BOSS SELECTION ${icon('arrow-right')}</button>
@@ -206,7 +207,8 @@ root.addEventListener('click', async event => {
   if (action === 'close-modal' && event.target !== button && !button.closest('button')) return;
   try {
     if (action === 'choose-boss') {
-      includeTyrantEncounters = root.querySelector('#include-tyrant-encounters').checked;
+      const checkbox = root.querySelector('#include-tyrant-encounters');
+      if (!checkbox.disabled) includeTyrantEncounters = checkbox.checked;
       setupView = 'selection';
     } else if (action === 'cancel-boss') {
       setupView = 'landing';

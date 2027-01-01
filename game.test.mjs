@@ -8,7 +8,7 @@ const card = (title, progressPoints = 1, optionProgress = 0) => ({
   options: [{ title: 'Choose', description: 'Choose', progressPoints: optionProgress }]
 });
 const opening = [card('First'), card('Second'), card('Third')];
-const boss = { name: 'Boss', dayLimit: 6, requiredProgress: 3, bossCards: [card('Boss card')] };
+const boss = { name: 'Boss', deck: 'data/decks/base-set.json', dayLimit: 6, requiredProgress: 3, bossCards: [card('Boss card')] };
 const makeGame = () => createGame(boss, opening, [card('A'), card('B'), card('C')], [card('Special')], () => 0);
 
 test('builds a full deck with ordered opening and boss encounter', () => {
@@ -183,11 +183,28 @@ test('rejects impossible boss configurations', () => {
   assert.throws(() => createGame({ ...boss, dayLimit: 3 }, opening, [], []));
 });
 
-test('bosses without encounter cards are unavailable even when Tyrant encounters are excluded', () => {
-  const unfinished = { ...boss, bossCards: [] };
-  assert.equal(isBossPlayable(unfinished), false);
+test('a linked deck is required regardless of Tyrant encounter cards', () => {
   assert.equal(isBossPlayable(boss), true);
-  assert.throws(() => createGame(unfinished, opening, [card('A'), card('B'), card('C')], [], () => 0, { includeTyrantEncounters: false }), /invalid settings/);
+  for (const deck of [undefined, '', '  ']) {
+    const unlinked = { ...boss, deck };
+    assert.equal(isBossPlayable(unlinked), false);
+    assert.throws(() => createGame(unlinked, opening, [card('A'), card('B'), card('C')], []), /invalid settings/);
+  }
+});
+
+test('bosses with a deck but no Tyrant encounters play without them', () => {
+  for (const bossCards of [[], undefined]) {
+    const cardlessBoss = { ...boss, bossCards };
+    const encounters = [card('A'), card('B'), card('C')];
+    assert.equal(isBossPlayable(cardlessBoss), true);
+    for (const settings of [undefined, { includeTyrantEncounters: false }]) {
+      const game = createGame(cardlessBoss, opening, encounters, [], () => 0, settings);
+      assert.equal(game.includeTyrantEncounters, false);
+      assert.equal(game.deck.length, boss.dayLimit);
+      assert.ok(game.deck.slice(opening.length).every(item => encounters.includes(item)));
+    }
+    assert.throws(() => createGame(cardlessBoss, opening, encounters, [], () => 0, { includeTyrantEncounters: true }), /no Tyrant encounters/);
+  }
 });
 
 test('bundled adventure data produces playable decks for every boss', async () => {
@@ -203,7 +220,7 @@ test('bundled adventure data produces playable decks for every boss', async () =
     const encounters = (await load(configuredBoss.deck)).cards;
     const game = createGame(configuredBoss, openingCards, encounters, specialCards);
     assert.equal(game.deck.length, configuredBoss.dayLimit);
-    assert.equal(game.deck.filter(encounter => encounter.tyrantEncounter).length, configuredBoss.bossCards.length);
+    assert.equal(game.deck.filter(encounter => encounter.tyrantEncounter).length, configuredBoss.bossCards?.length || 0);
     const withoutTyrant = createGame(configuredBoss, openingCards, encounters, specialCards, Math.random, { includeTyrantEncounters: false });
     assert.equal(withoutTyrant.deck.length, configuredBoss.dayLimit);
     assert.equal(withoutTyrant.deck.filter(encounter => encounter.tyrantEncounter).length, 0);
