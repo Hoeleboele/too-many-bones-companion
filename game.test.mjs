@@ -214,8 +214,12 @@ test('bundled adventure data produces playable decks for every boss', async () =
   const specialCards = (await load('data/special-encounters.json')).cards;
   assert.equal(openingCards.length, 3);
   assert.equal(new Set(bosses.map(item => item.portrait)).size, bosses.length);
+  const kingIndex = bosses.findIndex(item => item.id === 'Goblin King');
+  assert.notEqual(kingIndex, -1);
+  assert.equal(bosses[kingIndex + 1]?.id, 'Goblin Queen');
+  assert.equal(bosses[kingIndex + 1].deck, bosses[kingIndex].deck);
   for (const configuredBoss of bosses) {
-    assert.ok(Number.isInteger(configuredBoss.portrait) && configuredBoss.portrait >= 0 && configuredBoss.portrait <= 10);
+    assert.ok(Number.isInteger(configuredBoss.portrait) && configuredBoss.portrait >= 0 && configuredBoss.portrait <= 11);
     if (!isBossPlayable(configuredBoss)) continue;
     const encounters = (await load(configuredBoss.deck)).cards;
     const game = createGame(configuredBoss, openingCards, encounters, specialCards);

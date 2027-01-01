@@ -75,8 +75,10 @@
         }
       ]
     },
-    { "id": "Goblin King", "name": "Goblin king","dayLimit": 8,
-      "requiredProgress": 12,"deck": "data/decks/base-set.json", "portrait": 2, "bossCards": [] },
+    { "id": "Goblin King", "name": "Goblin king","dayLimit": 12,
+      "requiredProgress": 8,"deck": "data/decks/base-set.json", "portrait": 2, "bossCards": [] },
+    { "id": "Goblin Queen", "name": "Goblin queen", "dayLimit": 8, "requiredProgress": 6,
+      "deck": "data/decks/base-set.json", "portrait": 11, "bossCards": [] },
     { "id": "Duster", "name": "Duster", "dayLimit": 13,
       "requiredProgress": 10,"deck": "data/decks/base-set.json", "portrait": 3, "bossCards": [] },
     { "id": "Kendrick", "name": "Kendrick", "dayLimit": 10,
