@@ -19,7 +19,6 @@ let gameView = 'encounter';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
 const plural = (number, singular, pluralForm = `${singular}s`) => `${number} ${number === 1 ? singular : pluralForm}`;
-const portraitAttribute = boss => Number.isInteger(boss?.portrait) && boss.portrait >= 0 && boss.portrait <= 11 ? ` data-portrait="${boss.portrait}"` : '';
 
 async function loadJson(path) {
   const response = await fetch(path);
@@ -66,7 +65,7 @@ function renderSetup() {
   if (setupBoss === null) setupBoss = firstPlayable;
   const boss = bosses[setupBoss];
   const hasCards = hasTyrantEncounters(boss);
-  const portrait = portraitAttribute(boss);
+  const portrait = Number.isInteger(boss?.portrait) && boss.portrait >= 0 && boss.portrait <= 10 ? ` data-portrait="${boss.portrait}"` : '';
   if (setupView === 'landing') {
     root.innerHTML = `
       <section class="setup-main setup-landing">
@@ -75,7 +74,7 @@ function renderSetup() {
         <p class="setup-intro">Every journey starts with a worthy adversary.</p>
         <div class="setup-preview">
           <span class="boss-portrait preview-portrait"${portrait} aria-hidden="true"></span>
-          <div class="setup-preview-content"><span class="field-label">YOUR ADVERSARY</span><strong>${escape(boss?.name || 'No Tyrant available')}</strong><button class="button outline" data-action="choose-boss">Select a boss</button><div class="boss-bio"></div></div>
+          <div><span class="field-label">YOUR ADVERSARY</span><strong>${escape(boss?.name || 'No Tyrant available')}</strong><button class="button outline" data-action="choose-boss">Select a boss</button></div>
         </div>
         <div id="boss-details"></div>
         <div class="setup-actions">
@@ -91,7 +90,7 @@ function renderSetup() {
         <div class="selection-heading"><div><div class="overline">THE ADVERSARY</div><h1>Choose a boss<span class="heading-dot">.</span></h1></div><button class="button text-button" data-action="cancel-boss">Back</button></div>
         <fieldset class="boss-selection"><legend class="field-label">TYRANT</legend><div class="boss-grid">${bosses.map((boss, index) => {
           const available = isBossPlayable(boss);
-          const portrait = portraitAttribute(boss);
+          const portrait = Number.isInteger(boss.portrait) && boss.portrait >= 0 && boss.portrait <= 10 ? ` data-portrait="${boss.portrait}"` : '';
           return `<label class="boss-tile${available ? '' : ' unavailable'}"><input type="radio" name="boss" value="${index}" ${index === setupBoss ? 'checked' : ''} ${available ? '' : 'disabled'}><span class="boss-tile-content"><span class="boss-portrait"${portrait} aria-hidden="true"></span><span class="boss-tile-info"><strong>${escape(boss.name)}</strong><small>${available ? (hasTyrantEncounters(boss) ? 'AVAILABLE' : 'AVAILABLE · NO TYRANT CARDS') : 'COMING SOON'}</small></span></span></label>`;
         }).join('')}</div></fieldset>
         <div id="boss-details"></div>
@@ -104,14 +103,11 @@ function renderSetup() {
 function updateBossDetails() {
   const selection = root.querySelector('input[name="boss"]:checked');
   const boss = bosses[selection ? Number(selection.value) : setupBoss];
-  const bio = root.querySelector('.boss-bio');
   if (!boss) {
     root.querySelector('#boss-details').innerHTML = '<p class="boss-subtitle">No Tyrants are available yet.</p>';
     return;
   }
-  const description = `<strong class="boss-detail-name">${escape(boss.name)}</strong><p class="boss-subtitle">${escape(boss.subtitle || 'Your next adversary')}</p>`;
-  if (bio) bio.innerHTML = description;
-  root.querySelector('#boss-details').innerHTML = `${bio ? '' : description}<div class="setup-stats"><div><span>TIME LIMIT</span><strong>${escape(boss.dayLimit)} <small>DAYS</small></strong></div><div><span>PROGRESS NEEDED</span><strong>${escape(boss.requiredProgress)} <small>POINTS</small></strong></div></div>`;
+  root.querySelector('#boss-details').innerHTML = `<strong class="boss-detail-name">${escape(boss.name)}</strong><p class="boss-subtitle">${escape(boss.subtitle || 'Your next adversary')}</p><div class="setup-stats"><div><span>TIME LIMIT</span><strong>${escape(boss.dayLimit)} <small>DAYS</small></strong></div><div><span>PROGRESS NEEDED</span><strong>${escape(boss.requiredProgress)} <small>POINTS</small></strong></div></div>`;
 }
 
 function renderGame() {
@@ -126,10 +122,9 @@ function renderGame() {
   const dayPercent = Math.min(100, game.day / game.boss.dayLimit * 100);
   const label = game.result === 'victory' ? 'TYRANT DEFEATED' : game.result === 'defeat' ? 'ADVENTURE ENDED' : deadline && !ready ? 'TIME HAS RUN OUT' : ready ? 'TYRANT AVAILABLE' : 'ADVENTURE IN PROGRESS';
   const steps = Math.max(game.boss.requiredProgress, game.progress);
-  const bossPortrait = portraitAttribute(bosses.find(boss => boss.name === game.boss.name));
   root.innerHTML = `
     <section class="status-strip" aria-label="Adventure status">
-      <div class="status-title"><div class="status-identity"><div><span>YOUR TYRANT</span><strong>${escape(game.boss.name)}</strong></div>${bossPortrait ? `<span class="status-portrait-frame"><span class="boss-portrait status-portrait"${bossPortrait} aria-hidden="true"></span></span>` : ''}</div><button class="button text-button" data-action="reset">${icon('rotate-ccw')} New adventure</button></div>
+      <div class="status-title"><div><span>YOUR TYRANT</span><strong>${escape(game.boss.name)}</strong></div><button class="button text-button" data-action="reset">${icon('rotate-ccw')} New adventure</button></div>
       <div class="status-meters">
         <div><div class="progress-label"><span>DAY</span><strong>${game.day} <small>/ ${game.boss.dayLimit}</small></strong></div><div class="progress-track"><div style="width:${dayPercent}%"></div></div></div>
         <div><div class="progress-label"><span>PROGRESS</span><strong>${game.progress} <small>/ ${game.boss.requiredProgress}</small></strong></div><div class="progress-track"><div style="width:${progressPercent}%"></div></div></div>
@@ -179,7 +174,7 @@ function renderGame() {
 function renderModal() {
   if (modal === 'resolution') {
     const chosen = game.deck[game.day - 1].options[selectedOption];
-    return `<div class="modal-backdrop" data-action="close-modal"><section class="modal resolution-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">SELECTED OPTION</div><h2 id="modal-title">${escape(chosen.title)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><div class="resolution-content"><p>Record the outcome when your encounter is complete.</p>${chosen.effect === 'next-tyrant-on-roll' ? `<label class="roll-confirmation"><input type="checkbox" data-action="next-tyrant-roll" ${game.nextTyrantOnRoll ? 'checked' : ''}><span>A player rolled 1–2. Draw the first available Tyrant encounter next.</span></label>${!game.tyrantEncountersIdentified ? '<p>Tyrant encounters could not be identified in this saved adventure.</p>' : ''}` : ''}<div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button failure" data-action="resolve-failure">${icon('x')} Failed</button></div></div></section></div>`;
+    return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">SELECTED OPTION</div><h2 id="modal-title">${escape(chosen.title)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the outcome when your encounter is complete.</p>${chosen.effect === 'next-tyrant-on-roll' ? `<label class="roll-confirmation"><input type="checkbox" data-action="next-tyrant-roll" ${game.nextTyrantOnRoll ? 'checked' : ''}><span>A player rolled 1–2. Draw the first available Tyrant encounter next.</span></label>${!game.tyrantEncountersIdentified ? '<p>Tyrant encounters could not be identified in this saved adventure.</p>' : ''}` : ''}<div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button outline" data-action="resolve-failure">${icon('x')} Failed</button></div></section></div>`;
   }
   if (modal === 'special') return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">THE ENCOUNTER DECK</div><h2 id="modal-title">Add a special encounter</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Choose an encounter to shuffle into the remaining deck.</p><div class="special-list">${game.specialCards.map((card, index) => `<button class="special-item" data-action="add-special" data-index="${index}"><span><strong>${escape(card.title)}</strong><small>${escape(card.description)}</small></span>${icon('plus')}</button>`).join('')}</div></section></div>`;
   if (modal === 'boss') return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">THE FINAL FIGHT</div><h2 id="modal-title">${escape(game.boss.name)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the result of your Tyrant battle.</p><div class="outcome-buttons"><button class="button success" data-action="victory">${icon('trophy')} Victory</button><button class="button outline" data-action="defeat">${icon('x')} Defeat</button></div></section></div>`;
