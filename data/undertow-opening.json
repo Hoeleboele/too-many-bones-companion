@@ -3,7 +3,8 @@
   "pools": [
     [
       {
-      "title": "Eat or retreat",
+      "title": "Undertow day 1 placeholder A",
+      "manualProgress": true,
       "description": "You escaped Obendar",
       "reward": "1 levelup, 1 loot each",
       "progressPoints": 1,
@@ -25,7 +26,8 @@
       ]
     },
     {
-      "title": "Tools of the trader",
+      "title": "Undertow day 1 placeholder B",
+      "manualProgress": true,
       "description": "You just left and see a Mohlnor trader in need of help",
       "reward": "1 levelup",
       "progressPoints": 1,
@@ -47,7 +49,8 @@
       ]
     },
     {
-      "title": "Your move",
+      "title": "Undertow day 1 placeholder C",
+      "manualProgress": true,
       "description": "Its chaos just before you leave.",
       "reward": "1 loot card each",
       "progressPoints": 1,
@@ -69,7 +72,8 @@
       ]
     },
     {
-      "title": "Goating the wrong way",
+      "title": "Undertow day 1 placeholder D",
+      "manualProgress": true,
       "description": "You see a goat its trying to distract you",
       "reward": "2 levelups",
       "progressPoints": 1,
@@ -96,7 +100,8 @@
     ],
     [
       {
-        "title": "Fish and Gearlocs stink after 2 days",
+        "title": "Undertow day 2 placeholder A",
+        "manualProgress": true,
         "description": "The sewer way out was a stupid idea...",
         "reward": "2 levelups, 1 loot each",
         "progressPoints": 1,
@@ -118,7 +123,8 @@
         ]
       },
       {
-        "title": "Should i stay or should i row",
+        "title": "Undertow day 2 placeholder B",
+        "manualProgress": true,
         "description": "You come upon some pirates while floating",
         "reward": "2 levelups",
         "progressPoints": 1,
@@ -140,7 +146,8 @@
         ]
       },
       {
-        "title": "Pirating the pirates",
+        "title": "Undertow day 2 placeholder C",
+        "manualProgress": true,
         "description": "You come across an seemingly empty pirate ship",
         "reward": "1 levelup, 1 loot each",
         "progressPoints": 1,
@@ -162,7 +169,8 @@
         ]
       },
       {
-        "title": "Settling into our adventure",
+        "title": "Undertow day 2 placeholder D",
+        "manualProgress": true,
         "description": "You see a group of unsuspecting barbarians in the distance.",
         "reward": "2 levelups",
         "progressPoints": 1,
