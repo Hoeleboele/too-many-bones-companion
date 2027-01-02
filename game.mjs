@@ -158,22 +158,18 @@ export function setNextTyrantOnRoll(game, enabled) {
   game.nextTyrantOnRoll = enabled;
 }
 
-export function resolveEncounter(game, optionIndex, success, random = Math.random, { battleCompleted = false, manualProgress } = {}) {
+export function resolveEncounter(game, optionIndex, success, random = Math.random, { battleCompleted = false } = {}) {
   const card = game.deck[game.day - 1];
   if (game.result || game.resolved || !card || !Number.isInteger(optionIndex) || !card.options?.[optionIndex] ||
       typeof battleCompleted !== 'boolean') {
     throw new Error('Choose an option on an unresolved encounter first.');
-  }
-  if (success && card.manualProgress && (!Number.isSafeInteger(manualProgress) || manualProgress < 0)) {
-    throw new Error('Enter the total progress earned from the physical encounter.');
   }
   if (game.selectedOption !== optionIndex) game.nextTyrantOnRoll = false;
   game.selectedOption = optionIndex;
   game.resolved = true;
   game.outcome = success ? 'success' : 'failure';
   if (success) {
-    game.progress += card.manualProgress ? manualProgress :
-      (Number(card.progressPoints) || 0) + (Number(card.options[optionIndex].progressPoints) || 0);
+    game.progress += (Number(card.progressPoints) || 0) + (Number(card.options[optionIndex].progressPoints) || 0);
   }
   if (game.undertowEffects) {
     game.reminders = game.reminders.filter(reminder => {

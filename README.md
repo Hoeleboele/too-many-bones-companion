@@ -11,11 +11,11 @@ The map's gear nodes use the supplied `UI.png` sprite sheet; keep it alongside `
 ## Editing adventure data
 
 - `data/bosses.json` contains boss names, portrait indexes, day limits, required progress, paths to their encounter decks, and boss encounter cards. Bosses without a linked deck appear as coming soon; bosses with a deck but no Tyrant encounter cards can be played without those cards. The `portrait` index selects a portrait from `Bosses2.png` using the positions defined in `styles.css`; index 11 uses `GoblinQueen.png`. Set `reshuffleAfterResolution` to `true` on a boss card that must return to the encounter deck after resolution.
-- `data/opening.json` contains the base set's three fixed opening cards. `data/undertow-opening.json` contains two pools of four Undertow opening placeholders.
+- `data/opening.json` contains the base set's three fixed opening cards. `data/undertow-opening.json` contains two pools of four Undertow opening cards.
 - `data/special-encounters.json` contains the special encounters available to add during play. The included cards are temporary. A selected card is removed from this pool for the current adventure.
 - `data/decks/base-set.json` is a copy of the supplied base deck. Replace or update this copy when the deck changes. Add other deck JSON files to this directory and refer to them from a boss's `deck` field.
 
-Deck files use the same `name` and `cards` format as the desktop deck editor, plus an `opening` path to their opening data. Opening data can contain fixed `cards` in draw order or `pools` of alternatives; one card is selected independently from each pool. Base set adventures use fixed cards 1, 2 and 3. Undertow adventures use one random day 1 and one random day 2 card. Before starting an Undertow adventure, assign the four physical day 1 cards letters A-D and do the same separately for the day 2 cards. The selected placeholders identify which physical cards to use; resolve them at the table and enter their total progress when recording a success.
+Deck files use the same `name` and `cards` format as the desktop deck editor, plus an `opening` path to their opening data. Opening data can contain fixed `cards` in draw order or `pools` of alternatives; one card is selected independently from each pool. Base set adventures use fixed cards 1, 2 and 3. Undertow adventures use one random day 1 and one random day 2 card.
 
 A card and its chosen option award their progress together only when the encounter succeeds. Reward descriptions are shown for the players to apply themselves. A boss's day limit determines the initial deck size: its selected opening cards, boss cards, and enough randomly selected cards from its linked deck to fill the remaining days. At setup, you can exclude the boss cards; each is replaced by another random card from the linked deck. Special encounters added later do not extend the deadline.
 
@@ -27,7 +27,7 @@ These controls apply to new adventures only; existing saved adventures retain th
 
 Mulmesh's encounter is shuffled into the undrawn deck after either outcome and can appear again. This does not extend the day limit. Matching Mulmesh cards in existing saved adventures also receive this rule.
 
-Adventures already saved retain their original encounter cards; updated opening cards appear in new adventures. For older saved adventures with the "Sneak through it" option, roll physical dice and check the confirmation if a player rolls 1–2. The first remaining Tyrant encounter is drawn next, regardless of the encounter outcome. If none remains, clear the confirmation to continue.
+Adventures already saved retain their original encounter cards; updated opening cards appear in new adventures. Earlier Undertow placeholders without card data require starting a new adventure to use the updated opening cards. For older saved adventures with the "Sneak through it" option, roll physical dice and check the confirmation if a player rolls 1–2. The first remaining Tyrant encounter is drawn next, regardless of the encounter outcome. If none remains, clear the confirmation to continue.
 
 An adventure is saved in browser local storage on the current device. It is not synchronized across browsers or devices. Starting a new adventure clears that saved game.
 

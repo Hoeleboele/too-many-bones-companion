@@ -37,24 +37,30 @@ test('selects one independent card from each opening pool while preserving fixed
   assert.throws(() => selectOpeningCards(pools, () => 1), /random value is invalid/);
 });
 
-test('manual placeholder progress requires an explicit valid value only on success', () => {
+test('saved opening cards with the old manual flag award their own progress', () => {
   const game = effectGame();
+  game.deck[0].options[0].progressPoints = 2;
   game.deck[0].manualProgress = true;
-  for (const value of [undefined, -1, 1.5, NaN]) {
-    assert.throws(() => resolveEncounter(game, 0, true, () => 0, { manualProgress: value }), /total progress/);
-    assert.equal(game.resolved, false);
-    assert.equal(game.progress, 0);
-  }
-  resolveEncounter(game, 0, true, () => 0, { manualProgress: 2 });
-  assert.equal(game.progress, 2);
+  resolveEncounter(game, 0, true);
+  assert.equal(game.progress, 3);
   const failed = effectGame();
   failed.deck[0].manualProgress = true;
   resolveEncounter(failed, 0, false);
   assert.equal(failed.progress, 0);
-  const zero = effectGame();
-  zero.deck[0].manualProgress = true;
-  resolveEncounter(zero, 0, true, () => 0, { manualProgress: 0 });
-  assert.equal(zero.progress, 0);
+});
+
+test('all Undertow starting options award card and option progress only on success', async () => {
+  const data = JSON.parse(await readFile(new URL('data/undertow-opening.json', import.meta.url), 'utf8'));
+  for (const starter of data.pools.flat()) {
+    for (const [optionIndex, option] of starter.options.entries()) {
+      for (const success of [true, false]) {
+        const game = effectGame();
+        game.deck[0] = structuredClone(starter);
+        resolveEncounter(game, optionIndex, success);
+        assert.equal(game.progress, success ? (Number(starter.progressPoints) || 0) + (Number(option.progressPoints) || 0) : 0, starter.title);
+      }
+    }
+  }
 });
 
 test('preserves the selected encounter set in saved adventures', () => {
@@ -268,7 +274,6 @@ test('bundled adventure data produces playable decks for every boss', async () =
     if (deck.name === 'Undertow') {
       assert.deepEqual(openingData.pools.map(pool => pool.length), [4, 4]);
       assert.equal(openingCards.length, 2);
-      assert.ok(openingCards.every(item => item.manualProgress && item.title.includes('placeholder')));
     } else if (deck.name === 'Base set') {
       assert.equal(openingCards.length, 3);
     }

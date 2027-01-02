@@ -169,9 +169,6 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .roll-confirmation { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; color: #e1e7df; font-size: 12px; line-height: 1.5; cursor: pointer; }
 .roll-confirmation input { flex: none; margin: 3px 0 0; accent-color: #e8b979; }
 .roll-confirmation input:focus-visible { outline: 3px solid #f4c985; outline-offset: 3px; }
-.manual-progress { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; color: #e2d5be; font-size: 13px; }
-.manual-progress input { width: 100%; padding: 10px; font: inherit; }
-.manual-progress input:focus-visible { outline: 3px solid #f4c985; outline-offset: 3px; }
 .outcome-buttons { display: flex; gap: 8px; margin-top: 16px; }
 .outcome-buttons .button { flex: 1; min-width: 0; }
 .resolved-label { color: #b8d7bd; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }

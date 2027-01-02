@@ -5,7 +5,6 @@ const notice = document.querySelector('#notice');
 const storageKey = 'tmb-encounter-companion-v1';
 let bosses = [];
 const deckNames = new Map();
-const openingInstructions = new Map();
 let specialCards = [];
 let game = null;
 let page = 0;
@@ -17,7 +16,6 @@ let setupBoss = null;
 let includeTyrantEncounters = true;
 let gameView = 'encounter';
 let battleCompleted = false;
-let manualProgressInput = '';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
@@ -119,7 +117,7 @@ function updateBossDetails() {
     root.querySelector('#boss-details').innerHTML = '<p class="boss-subtitle">No Tyrants are available yet.</p>';
     return;
   }
-  root.querySelector('#boss-details').innerHTML = `<div class="boss-lore"><strong class="boss-detail-name">${escape(boss.name)}</strong><p class="boss-subtitle">${escape(boss.subtitle || 'Your next adversary')}</p><p class="boss-subtitle">Encounter set: ${escape(deckLabel(boss))}</p>${openingInstructions.has(boss.deck) ? `<p class="boss-subtitle">${escape(openingInstructions.get(boss.deck))}</p>` : ''}</div><div class="setup-stats"><div><span>TIME LIMIT</span><strong>${escape(boss.dayLimit)} <small>DAYS</small></strong></div><div><span>PROGRESS NEEDED</span><strong>${escape(boss.requiredProgress)} <small>POINTS</small></strong></div></div>`;
+  root.querySelector('#boss-details').innerHTML = `<div class="boss-lore"><strong class="boss-detail-name">${escape(boss.name)}</strong><p class="boss-subtitle">${escape(boss.subtitle || 'Your next adversary')}</p><p class="boss-subtitle">Encounter set: ${escape(deckLabel(boss))}</p></div><div class="setup-stats"><div><span>TIME LIMIT</span><strong>${escape(boss.dayLimit)} <small>DAYS</small></strong></div><div><span>PROGRESS NEEDED</span><strong>${escape(boss.requiredProgress)} <small>POINTS</small></strong></div></div>`;
 }
 
 function renderGame() {
@@ -146,7 +144,7 @@ function renderGame() {
         <div><div class="progress-label"><span>DAY</span><strong>${game.day} <small>/ ${game.boss.dayLimit}</small></strong></div><div class="progress-track"><div style="width:${dayPercent}%"></div></div></div>
         <div><div class="progress-label"><span>PROGRESS</span><strong>${game.progress} <small>/ ${game.boss.requiredProgress}</small></strong></div><div class="progress-track"><div style="width:${progressPercent}%"></div></div></div>
       </div>
-      <div class="status-rewards"><span>ENCOUNTER REWARDS</span><strong>${card.manualProgress ? 'Progress and rewards: follow the physical card' : `+${Number(card.progressPoints) || 0} progress · ${escape(card.reward || 'No card reward')}`}</strong>${chosen ? `<strong>Selected: ${escape(chosen.title)}${card.manualProgress ? '' : ` · +${Number(chosen.progressPoints) || 0} progress · ${escape(chosen.reward || 'No option reward')}`}</strong>` : ''}</div>
+      <div class="status-rewards"><span>ENCOUNTER REWARDS</span><strong>+${Number(card.progressPoints) || 0} progress · ${escape(card.reward || 'No card reward')}</strong>${chosen ? `<strong>Selected: ${escape(chosen.title)} · +${Number(chosen.progressPoints) || 0} progress · ${escape(chosen.reward || 'No option reward')}</strong>` : ''}${card.manualProgress && /^Undertow opening [12][A-D] \(placeholder\)$/.test(card.title) ? '<strong>This older saved placeholder has no card data. Start a new adventure to use the updated starting cards.</strong>' : ''}</div>
       ${game.undertowEffects && game.reminders.length ? `<div class="active-reminders"><span>ACTIVE TITLES &amp; REMINDERS</span>${game.reminders.map(reminder => `<div class="active-reminder"><div><strong>${escape(reminder.name)}${reminder.duration === 'encounters' || reminder.duration === 'days' ? ` · ${plural(reminder.remaining, reminder.duration === 'days' ? 'day' : 'encounter')} remaining` : reminder.duration === 'battle' ? ' · next battle' : ' · title'}</strong><p>${escape(reminder.description)}</p></div>${!game.result ? `<button class="button text-button" data-action="dismiss-reminder" data-id="${escape(reminder.id)}" aria-label="Remove ${escape(reminder.name)}">Remove</button>` : ''}</div>`).join('')}${!game.result && game.reminders.some(reminder => reminder.duration === 'battle') ? '<button class="button text-button" data-action="complete-reminder-battles">Mark next battle completed</button>' : ''}</div>` : ''}
     </section>
     ${gameView === 'map' ? `
@@ -177,7 +175,7 @@ function renderGame() {
             <p class="card-description">${escape(option ? option.description : card.description)}</p>
             <button class="page-arrow next-arrow" data-action="next" aria-label="Next encounter page" ${page >= options.length ? 'disabled' : ''}><span aria-hidden="true">&#8594;</span></button>
           </div>
-          ${option ? `<div class="viewed-reward">OPTION REWARD · ${card.manualProgress ? 'FOLLOW THE PHYSICAL CARD' : `+${Number(option.progressPoints) || 0} PROGRESS · ${escape(option.reward || 'NONE')}`}</div>` : ''}
+          ${option ? `<div class="viewed-reward">OPTION REWARD · +${Number(option.progressPoints) || 0} PROGRESS · ${escape(option.reward || 'NONE')}</div>` : ''}
           ${game.undertowEffects && option && selectedOption === page - 1 && option.effects?.length && !game.result ? `<div class="encounter-effects"><strong>PLAYER-APPLIED EFFECTS</strong>${option.effects.map((effect, index) => `<button class="button outline" data-action="apply-effect" data-index="${index}" ${game.appliedEffects.includes(`${game.day}:${effect.id}`) ? 'disabled' : ''}>${escape(effect.kind === 'special' ? `${effect.placement === 'replace' ? 'Encounter instead' : effect.placement === 'top' ? 'Place on top' : effect.placement === 'top-four' ? 'Shuffle with next four' : 'Shuffle into deck'}: ${effect.card}` : `Add ${effect.kind}: ${effect.name}`)}</button>`).join('')}</div>` : ''}
         </div>
         <div class="encounter-footer"><div class="page-dots" aria-label="Page ${page + 1} of ${options.length + 1}">${Array.from({ length: options.length + 1 }, (_, index) => `<span class="${index === page ? 'active' : ''}"></span>`).join('')}</div>
@@ -192,9 +190,8 @@ function renderGame() {
 
 function renderModal() {
   if (modal === 'resolution') {
-    const card = game.deck[game.day - 1];
-    const chosen = card.options[selectedOption];
-    return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">SELECTED OPTION</div><h2 id="modal-title">${escape(chosen.title)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the outcome when your encounter is complete.</p>${card.manualProgress ? `<label class="manual-progress">Total progress earned on success (from the physical card)<input id="manual-progress" type="number" min="0" step="1" inputmode="numeric" value="${escape(manualProgressInput)}"></label>` : ''}${chosen.effect === 'next-tyrant-on-roll' ? `<label class="roll-confirmation"><input type="checkbox" data-action="next-tyrant-roll" ${game.nextTyrantOnRoll ? 'checked' : ''}><span>A player rolled 1–2. Draw the first available Tyrant encounter next.</span></label>${!game.tyrantEncountersIdentified ? '<p>Tyrant encounters could not be identified in this saved adventure.</p>' : ''}` : ''}${game.undertowEffects && game.reminders.some(reminder => reminder.duration === 'battle' && reminder.originDay < game.day) ? `<label class="roll-confirmation"><input type="checkbox" data-action="battle-completed" ${battleCompleted ? 'checked' : ''}><span>A battle was completed during this encounter. Clear next-battle reminders.</span></label>` : ''}<div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button failure" data-action="resolve-failure">${icon('x')} Failed</button></div></section></div>`;
+    const chosen = game.deck[game.day - 1].options[selectedOption];
+    return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">SELECTED OPTION</div><h2 id="modal-title">${escape(chosen.title)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the outcome when your encounter is complete.</p>${chosen.effect === 'next-tyrant-on-roll' ? `<label class="roll-confirmation"><input type="checkbox" data-action="next-tyrant-roll" ${game.nextTyrantOnRoll ? 'checked' : ''}><span>A player rolled 1–2. Draw the first available Tyrant encounter next.</span></label>${!game.tyrantEncountersIdentified ? '<p>Tyrant encounters could not be identified in this saved adventure.</p>' : ''}` : ''}${game.undertowEffects && game.reminders.some(reminder => reminder.duration === 'battle' && reminder.originDay < game.day) ? `<label class="roll-confirmation"><input type="checkbox" data-action="battle-completed" ${battleCompleted ? 'checked' : ''}><span>A battle was completed during this encounter. Clear next-battle reminders.</span></label>` : ''}<div class="outcome-buttons"><button class="button success" data-action="resolve-success">${icon('check')} Success</button><button class="button failure" data-action="resolve-failure">${icon('x')} Failed</button></div></section></div>`;
   }
   if (modal === 'special') return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">THE ENCOUNTER DECK</div><h2 id="modal-title">Add a special encounter</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Choose where to add an encounter.</p><div class="special-list">${game.specialCards.map((card, index) => `<div class="special-item"><span><strong>${escape(card.title)}</strong><small>${escape(card.description)}</small><span class="special-actions"><button class="button outline" data-action="add-special" data-index="${index}" data-placement="shuffle">Shuffle</button>${game.undertowEffects ? `<button class="button outline" data-action="add-special" data-index="${index}" data-placement="top">Top</button><button class="button outline" data-action="add-special" data-index="${index}" data-placement="top-four">Next four</button>` : ''}</span></span></div>`).join('')}</div></section></div>`;
   if (modal === 'boss') return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><div><div class="overline">THE FINAL FIGHT</div><h2 id="modal-title">${escape(game.boss.name)}</h2></div><button class="icon-button" data-action="close-modal" aria-label="Close" title="Close">${icon('x')}<span class="icon-fallback">&#215;</span></button></div><p>Record the result of your Tyrant battle.</p><div class="outcome-buttons"><button class="button success" data-action="victory">${icon('trophy')} Victory</button><button class="button outline" data-action="defeat">${icon('x')} Defeat</button></div></section></div>`;
@@ -295,15 +292,13 @@ root.addEventListener('click', async event => {
     } else if (action === 'confirm-option') {
       if (selectedOption === null) throw new Error('Choose an option first.');
       battleCompleted = false;
-      manualProgressInput = '';
       modal = 'resolution';
     } else if (action === 'show-map') {
       gameView = 'map';
     } else if (action === 'show-encounter') {
       gameView = 'encounter';
     } else if (action === 'resolve-success' || action === 'resolve-failure') {
-      const manualProgress = manualProgressInput.trim() === '' ? undefined : Number(manualProgressInput);
-      resolveEncounter(game, selectedOption, action === 'resolve-success', Math.random, { battleCompleted, manualProgress });
+      resolveEncounter(game, selectedOption, action === 'resolve-success', Math.random, { battleCompleted });
       battleCompleted = false;
       modal = null;
       gameView = 'map';
@@ -335,10 +330,6 @@ root.addEventListener('click', async event => {
     if (action === 'start') button.disabled = false;
     if (action === 'next-tyrant-roll') button.checked = !!game.nextTyrantOnRoll;
   }
-});
-
-root.addEventListener('input', event => {
-  if (event.target.id === 'manual-progress') manualProgressInput = event.target.value;
 });
 
 let swipeStart = null;
@@ -378,7 +369,6 @@ try {
       const deck = await loadJson(path);
       if (typeof deck.name !== 'string' || !deck.name.trim()) throw new Error(`The encounter deck ${path} has no set name.`);
       deckNames.set(path, deck.name.trim());
-      if (typeof deck.openingInstructions === 'string' && deck.openingInstructions.trim()) openingInstructions.set(path, deck.openingInstructions.trim());
     } catch (error) {
       console.error(`Could not load the encounter set for ${path}.`, error);
     }

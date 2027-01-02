@@ -1,7 +1,6 @@
 {
   "name": "Undertow",
   "opening": "data/undertow-opening.json",
-  "openingInstructions": "Before starting, assign letters A-D to the four physical day 1 cards and separately to the four day 2 cards.",
   "cards": [
     {
       "title": "Lets give it a whirl",
