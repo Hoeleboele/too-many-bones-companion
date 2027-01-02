@@ -2,7 +2,11 @@
 
 A static Too Many Bones encounter companion. Run `node serve.mjs` from the repository root and open `http://127.0.0.1:8765/`. Set the `PORT` environment variable to use a different port. JavaScript modules and JSON loading do not work reliably when opening the HTML file directly.
 
-Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. On touchscreens, you can also swipe across the story text to turn pages. Select an option and confirm it to record success or failure. The journey map shows current progress and lets you draw the next card after resolving the encounter; you can also return to the current encounter from the map.
+Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. On touchscreens, you can also swipe across the story text to turn pages. The story page compares option titles and rewards; tap one to read it. Select an option, play it, then use **Record outcome** to record success or failure. The compact adventure status expands to show rewards, reminders, special encounters, and adventure controls.
+
+After resolution, the journey screen shows a checklist for the encounter's listed rewards and any player-applied option effects. Progress is recorded automatically; check the encounter instructions and check off only the physical rewards the group earns and applies. Conditional effects still require player confirmation, and an effect that replaces the current encounter must be applied before recording its outcome. The app asks before advancing if listed rewards remain unchecked or effects unapplied. Next-battle reminders appear with the selected option and Tyrant fight; reminders on their last encounter or day appear when recording an outcome.
+
+The latest outcome, next day, reminder removal or completion, special encounter placement, applied effect, or Tyrant result can be undone using the button beneath the adventure status. Undo restores the previous app state, including deck order and reminders; players must reverse physical changes themselves. Only the latest such action is retained, including across reloads.
 
 The Tyrant selection shows each boss's linked encounter set, day limit, and required progress. The adventure status shows the set saved when the adventure began; older saves show the boss's currently configured set.
 

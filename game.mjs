@@ -1,5 +1,39 @@
 export const SAVE_VERSION = 1;
 
+export function performGameAction(game, label, action) {
+  const { undo, ...current } = game;
+  const before = structuredClone(current);
+  const next = structuredClone(current);
+  action(next);
+  next.undo = { label, game: before };
+  return next;
+}
+
+export function undoGameAction(game) {
+  if (!game.undo?.game) throw new Error('There is no action to undo.');
+  return structuredClone(game.undo.game);
+}
+
+export function expiringReminders(game) {
+  return (game.reminders || []).filter(reminder =>
+    reminder.kind === 'status' && reminder.originDay < game.day &&
+    (reminder.duration === 'encounters' || reminder.duration === 'days') && reminder.remaining <= 1);
+}
+
+export function battleReminders(game) {
+  return (game.reminders || []).filter(reminder => reminder.duration === 'battle');
+}
+
+export function rewardChecklist(game) {
+  if (!game.resolved) return [];
+  const card = game.deck[game.day - 1];
+  const option = card?.options?.[game.selectedOption];
+  return [
+    ...(card?.reward ? [{ id: 'card', label: card.reward }] : []),
+    ...(option?.reward ? [{ id: 'option', label: option.reward }] : [])
+  ];
+}
+
 export function shuffle(items, random = Math.random) {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index -= 1) {
@@ -168,6 +202,7 @@ export function resolveEncounter(game, optionIndex, success, random = Math.rando
   game.selectedOption = optionIndex;
   game.resolved = true;
   game.outcome = success ? 'success' : 'failure';
+  game.rewardChecks = {};
   if (success) {
     game.progress += (Number(card.progressPoints) || 0) + (Number(card.options[optionIndex].progressPoints) || 0);
   }
@@ -198,6 +233,7 @@ export function advanceDay(game) {
   game.nextTyrantOnRoll = false;
   game.resolved = false;
   game.outcome = null;
+  game.rewardChecks = {};
 }
 
 export function addSpecialEncounter(game, specialIndex, random = Math.random, placement = 'shuffle') {

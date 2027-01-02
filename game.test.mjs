@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { addSpecialEncounter, advanceDay, applyEncounterEffect, bossAvailable, completeReminderBattles, createGame, dismissReminder, identifyTyrantEncounters, isBossPlayable, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, selectOpeningCards, setNextTyrantOnRoll } from './game.mjs';
+import { addSpecialEncounter, advanceDay, applyEncounterEffect, battleReminders, bossAvailable, completeReminderBattles, createGame, dismissReminder, expiringReminders, identifyTyrantEncounters, isBossPlayable, performGameAction, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, rewardChecklist, selectOpeningCards, setNextTyrantOnRoll, undoGameAction } from './game.mjs';
 
 const card = (title, progressPoints = 1, optionProgress = 0) => ({
   title, description: title, progressPoints,
@@ -11,6 +11,64 @@ const opening = [card('First'), card('Second'), card('Third')];
 const boss = { name: 'Boss', deck: 'data/decks/base-set.json', dayLimit: 6, requiredProgress: 3, bossCards: [card('Boss card')] };
 const makeGame = () => createGame(boss, opening, [card('A'), card('B'), card('C')], [card('Special')], () => 0);
 const effectGame = () => JSON.parse(JSON.stringify(makeGame()));
+
+test('undo restores the exact state before outcomes, reminder removal, and randomized placement', () => {
+  const game = effectGame();
+  game.selectedOption = 0;
+  game.reminders = [{ id: 'cave', kind: 'status', duration: 'encounters', remaining: 1, originDay: 0 }];
+  for (const action of [
+    draft => resolveEncounter(draft, 0, true, () => 0),
+    draft => dismissReminder(draft, 'cave'),
+    draft => addSpecialEncounter(draft, 0, () => 0, 'top-four')
+  ]) {
+    const changed = performGameAction(game, 'test', action);
+    assert.deepEqual(undoGameAction(JSON.parse(JSON.stringify(changed))), game);
+    assert.deepEqual(game.reminders, [{ id: 'cave', kind: 'status', duration: 'encounters', remaining: 1, originDay: 0 }]);
+  }
+  assert.throws(() => performGameAction(game, 'bad', draft => addSpecialEncounter(draft, 42)), /not available/);
+  assert.throws(() => undoGameAction(game), /no action to undo/i);
+});
+
+test('undo stores only one snapshot and preserves the prior action when a later action fails', () => {
+  const first = performGameAction(makeGame(), 'placement', draft => addSpecialEncounter(draft, 0, () => 0));
+  assert.throws(() => performGameAction(first, 'invalid', draft => dismissReminder(draft, 'missing')));
+  const second = performGameAction(first, 'outcome', draft => resolveEncounter(draft, 0, false));
+  assert.equal(second.undo.label, 'outcome');
+  assert.equal(second.undo.game.undo, undefined);
+  const { undo, ...beforeOutcome } = first;
+  assert.deepEqual(undoGameAction(second), beforeOutcome);
+});
+
+test('contextual reminders match resolution countdown and keep battle effects separate', () => {
+  const game = effectGame();
+  game.day = 3;
+  game.reminders = [
+    { id: 'expiring', kind: 'status', duration: 'encounters', remaining: 1, originDay: 2 },
+    { id: 'day', kind: 'status', duration: 'days', remaining: 1, originDay: 2 },
+    { id: 'new', kind: 'status', duration: 'days', remaining: 1, originDay: 3 },
+    { id: 'later', kind: 'status', duration: 'encounters', remaining: 2, originDay: 1 },
+    { id: 'battle', kind: 'status', duration: 'battle', remaining: 1, originDay: 3 },
+    { id: 'title', kind: 'title', duration: 'days', remaining: 1, originDay: 1 }
+  ];
+  assert.deepEqual(expiringReminders(game).map(item => item.id), ['expiring', 'day']);
+  assert.deepEqual(battleReminders(game).map(item => item.id), ['battle']);
+});
+
+test('reward checklist lists card and selected option rewards for players to assess', () => {
+  const game = effectGame();
+  game.deck[0].reward = 'Card loot';
+  game.deck[0].options[0].reward = 'Option loot';
+  assert.deepEqual(rewardChecklist(game), []);
+  resolveEncounter(game, 0, true);
+  assert.deepEqual(rewardChecklist(game), [{ id: 'card', label: 'Card loot' }, { id: 'option', label: 'Option loot' }]);
+  game.rewardChecks.card = true;
+  advanceDay(game);
+  assert.deepEqual(game.rewardChecks, {});
+  resolveEncounter(game, 0, false);
+  assert.deepEqual(rewardChecklist(game), []);
+  game.deck[1].reward = 'Conditional reward';
+  assert.deepEqual(rewardChecklist(game), [{ id: 'card', label: 'Conditional reward' }]);
+});
 
 test('builds a full deck with ordered opening and boss encounter', () => {
   const game = makeGame();
