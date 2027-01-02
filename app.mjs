@@ -101,7 +101,7 @@ function renderSetup() {
         <fieldset class="boss-selection"><legend class="field-label">TYRANT</legend><div class="boss-grid">${bosses.map((boss, index) => {
           const available = isBossPlayable(boss);
           const portrait = portraitAttribute(boss.portrait);
-          return `<label class="boss-tile${available ? '' : ' unavailable'}"><input type="radio" name="boss" value="${index}" ${index === setupBoss ? 'checked' : ''} ${available ? '' : 'disabled'}><span class="boss-tile-content"><span class="boss-portrait"${portrait} aria-hidden="true"></span><span class="boss-tile-info"><strong>${escape(boss.name)}</strong><span class="boss-set">SET: ${escape(deckLabel(boss))}</span><small>${available ? (hasTyrantEncounters(boss) ? 'AVAILABLE' : 'AVAILABLE · NO TYRANT CARDS') : 'COMING SOON'}</small></span></span></label>`;
+          return `<label class="boss-tile${available ? '' : ' unavailable'}"><input type="radio" name="boss" value="${index}" ${index === setupBoss ? 'checked' : ''} ${available ? '' : 'disabled'}><span class="boss-tile-content"><span class="boss-portrait"${portrait} aria-hidden="true"></span><span class="boss-tile-info"><strong>${escape(boss.name)}</strong><span class="boss-set">SET: ${escape(deckLabel(boss))}</span><span class="boss-tile-stats">${escape(boss.dayLimit)} DAYS · ${escape(boss.requiredProgress)} PROGRESS</span><small>${available ? (hasTyrantEncounters(boss) ? 'AVAILABLE' : 'AVAILABLE · NO TYRANT CARDS') : 'COMING SOON'}</small></span></span></label>`;
         }).join('')}</div></fieldset>
         <div id="boss-details"></div>
         <button class="button primary wide" data-action="confirm-boss" ${firstPlayable === -1 ? 'disabled' : ''}>CONFIRM BOSS SELECTION ${icon('arrow-right')}</button>
