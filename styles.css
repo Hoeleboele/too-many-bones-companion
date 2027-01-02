@@ -152,9 +152,6 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .icon-button:not(:disabled):hover { background: #395662; }
 .icon-fallback { font-size: 19px; line-height: 1; }
 .icons-loaded .icon-fallback { display: none; }
-.page-dots { display: flex; gap: 5px; }
-.page-dots span { width: 5px; height: 5px; border-radius: 50%; background: #809496; }
-.page-dots span.active { width: 13px; border-radius: 3px; background: var(--orange); }
 .game-aside { padding: 0 20px; }
 .side-section { padding: 22px 0; }
 .side-section + .side-section { border-top: 1px solid #52616a; }
@@ -178,13 +175,6 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .status-dot { height: 6px; width: 6px; background: #e8b979; border-radius: 50%; }
 .status-dot.ready { background: #9cca9f; }
 .journey .button { margin-top: 15px; }
-.bottom-bar { margin-top: 16px; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.bottom-bar > div { display: flex; align-items: center; gap: 12px; }
-.bottom-bar > div > div { display: flex; flex-direction: column; gap: 4px; }
-.bottom-bar strong { font-size: 12px; }
-.bottom-bar span { color: #b9c9c8; font-size: 11px; }
-.bottom-icon { height: 36px; width: 36px; display: grid; place-items: center; background: #40545a; color: #f0c38a !important; }
-.small-outline { min-height: 38px; white-space: nowrap; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 3; background: rgba(7, 14, 18, .8); display: grid; place-items: center; padding: 18px; }
 .modal { width: min(100%, 480px); max-height: min(80vh, 650px); overflow: auto; background: #21323b; border: 1px solid #8a8b7b; box-shadow: 0 16px 48px #080f13; padding: 25px; }
 .modal-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
@@ -227,15 +217,12 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
   .status-day { padding-left: 17px; min-width: 77px; }
   .status-progress { grid-column: 1 / -1; }
   .encounter-panel { padding: 20px 19px 0; }
-  .encounter-body { min-height: 260px; padding: 23px 0 28px; }
-  .encounter-body h2 { font-size: 25px; }
   .card-description { font-size: 14px; }
   .game-aside { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .side-section + .side-section { border-top: 0; }
   .side-section.journey { grid-column: 1 / -1; border-top: 1px solid #52616a; }
   .resolution { border-left: 1px solid #52616a; padding-left: 16px; }
   .outcome-buttons { flex-wrap: wrap; }
-  .bottom-bar { padding: 13px; }
 }
 @media (max-width: 380px) {
   .game-heading { flex-wrap: wrap; gap: 8px; }
@@ -243,9 +230,6 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
   .game-aside { display: block; }
   .side-section + .side-section { border-top: 1px solid #52616a; }
   .resolution { border-left: 0; padding-left: 0; }
-  .bottom-icon { display: none; }
-  .bottom-bar { gap: 6px; }
-  .small-outline { padding: 8px; font-size: 11px; }
 }
 
 /* Streamlined adventure screens */
@@ -279,19 +263,6 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .encounter-panel { padding: 18px 22px 0; }
 .encounter-panel .panel-label { padding-bottom: 10px; }
 .encounter-panel .text-button { font-size: 11px; }
-.encounter-body { padding: 22px 0; min-height: 270px; }
-.encounter-body h2 { font-size: 25px; }
-.option-title { color: var(--orange); font: 600 17px/1.3 'Cinzel', Georgia, serif; margin-top: 10px; }
-.card-divider { margin: 18px 0; }
-.reading-area { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; align-items: center; gap: 12px; min-height: 160px; }
-.page-arrow { align-self: stretch; min-height: 88px; padding: 0; border: 1px solid #718289; background: rgba(16, 29, 35, .55); color: var(--ink); font-size: 28px; }
-.page-arrow:not(:disabled):hover { background: #395662; }
-.page-arrow:disabled { visibility: hidden; }
-.viewed-reward { color: #e8bd83; font-size: 10px; font-weight: 700; line-height: 1.5; margin-top: 20px; }
-.encounter-footer { border-top: 1px solid #52616a; padding: 15px 0; }
-.encounter-footer .page-dots { justify-content: center; margin-bottom: 12px; }
-.encounter-footer .page-dots:last-child { margin-bottom: 0; }
-.encounter-actions { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
 .map-panel { border: 1px solid var(--line); background: linear-gradient(145deg, #263943, var(--paper) 60%); padding: 20px 22px; }
 .map-heading h2 { margin-top: 6px; font: 600 21px/1.2 'Cinzel', Georgia, serif; }
 .map-panel .journey-status { margin-top: 14px; }
@@ -304,22 +275,16 @@ h1 { margin-top: 7px; font: 700 34px/1.15 'Cinzel', Georgia, serif; letter-spaci
 .map-row:nth-child(even) .map-node { transform: translateX(36px); }
 .map-node.completed { border-color: #9ab6a5; }
 .map-node.current { border-color: #f0c687; box-shadow: 0 0 0 4px rgba(232, 185, 121, .25); color: #fff; }
-.map-actions { display: grid; gap: 10px; }
 .map-outcome { color: var(--muted); font-size: 12px; line-height: 1.5; }
-.in-game .bottom-bar { margin-top: 12px; }
 @media (max-width: 700px) {
   .app-shell { padding-top: 14px; }
   .setup-main { padding: 20px; }
   .encounter-panel { padding: 16px 16px 0; }
-  .encounter-body { min-height: 240px; padding: 20px 0; }
-  .encounter-body h2 { font-size: 22px; }
   .map-panel { padding: 16px; }
 }
 @media (max-width: 380px) {
   .setup-actions { grid-template-columns: 1fr; }
   .setup-preview { grid-template-columns: 100px 1fr; gap: 14px; }
-  .reading-area { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 8px; }
-  .page-arrow { font-size: 23px; }
   .status-strip { padding: 16px; }
 }
 
@@ -385,21 +350,7 @@ h1 { color: #e5c178; font-size: 24px; }
   background: linear-gradient(135deg, #eadbbd, #d8c7a6 55%, #c4ad85);
   box-shadow: inset 0 0 0 4px #74532d, inset 0 0 25px #a8844b88, 0 8px 20px #09141988;
 }
-.encounter-panel .panel-label, .encounter-panel .card-kicker, .encounter-panel .card-kicker span:first-child,
-.encounter-panel .option-title, .encounter-panel .viewed-reward { color: #704820; }
-.encounter-panel .panel-label, .encounter-footer { border-color: #ad9166; }
-.encounter-panel .text-button { color: #62421f; }
-.encounter-body h2 { color: #332015; }
-.card-description { color: #2a1e14; font-size: 14px; line-height: 1.55; }
-.card-divider span { background: #9c7a3c; }
-.card-divider i { background: #9c7a3c; }
-.page-arrow { min-width: 48px; border-color: #8d6a36; background: #5a3b28; color: #f0dfb8; }
-.page-arrow:not(:disabled):hover { background: #7a4f35; }
-.page-dots span { background: #a8906b; }
-.page-dots span.active { background: #8c4c20; }
-.bottom-bar { border: 1px solid #9c7a3c; background: linear-gradient(#65442d, #39281d); box-shadow: inset 0 2px #9a7744, 0 -4px 16px #07131799; }
-.bottom-bar span { color: #d8c7a6; }
-.bottom-icon { color: #e5c178 !important; background: #39291d; border: 1px solid #9c7a3c; }
+.card-description { color: #2a1e14; }
 .map-heading h2, .modal h2 { color: #e5c178; }
 .map-scroll { border-color: #806334; background: radial-gradient(ellipse at center, #28434a, #10232a); }
 .map-path::before { border-color: #b39156; }
@@ -423,6 +374,7 @@ h1 { color: #e5c178; font-size: 24px; }
   .setup-deck-option { margin: 0 0 12px; }
   .setup-landing { padding-bottom: 24px; }
   body:not(.in-game):not(.selecting-boss) .app-shell { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .notice { bottom: calc(90px + env(safe-area-inset-bottom)); }
   .setup-landing .setup-actions > .button {
     position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; width: 100%;
     min-height: calc(72px + env(safe-area-inset-bottom)); padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -431,71 +383,67 @@ h1 { color: #e5c178; font-size: 24px; }
   .selection-screen .boss-selection { max-height: none; overflow: visible; }
   .status-strip { padding: 12px; }
   .status-meters { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
-  .status-rewards { margin-top: 12px; padding-top: 10px; }
-  .in-game .app-shell { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
-  .encounter-panel { padding: 12px 14px 0; }
-  .encounter-body { min-height: 220px; padding: 16px 0; }
-  .reading-area { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; }
-  .page-arrow { min-height: 88px; }
-  .in-game .bottom-bar {
-    position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; margin: 0;
-    min-height: calc(76px + env(safe-area-inset-bottom)); padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    border-width: 2px 0 0;
-  }
-  .bottom-bar > div { gap: 8px; }
-  .bottom-bar .button { white-space: normal; }
-  .viewing-map .bottom-bar { display: none; }
-  .viewing-map .app-shell { padding-bottom: calc(180px + env(safe-area-inset-bottom)); }
-  .map-scroll { height: min(45vh, 400px); }
-  .map-actions {
-    position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    background: linear-gradient(#65442d, #39281d); border-top: 2px solid #9c7a3c; box-shadow: 0 -4px 16px #07131799;
-  }
-  .map-outcome { color: #e2d5be; }
+  .map-scroll { height: min(60vh, 500px); }
   .modal-backdrop { align-items: end; padding: 12px; }
   .modal { max-height: min(80vh, 650px); padding: 20px; margin-bottom: env(safe-area-inset-bottom); }
-  .notice { bottom: calc(90px + env(safe-area-inset-bottom)); }
-}
-@media (max-width: 380px) {
-  .bottom-icon { display: none; }
-  .bottom-bar strong { font-size: 11px; }
-  .bottom-bar span { font-size: 10px; }
 }
 
 /* Encounter flow */
-.status-details summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; cursor: pointer; min-height: 32px; }
-.status-details summary::before { content: '▸'; color: #e5c178; }
-.status-details[open] summary::before { content: '▾'; }
-.status-details summary strong { color: #e5c178; }
-.status-details summary span { font-size: 13px; }
+.in-game .status-strip { padding: 4px 12px; }
+.status-details summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; cursor: pointer; min-height: 48px; list-style: none; }
+.status-details summary::-webkit-details-marker { display: none; }
+.status-details summary strong { color: #e5c178; font-size: 17px; }
+.status-details summary span { font-size: 14px; }
+.status-details summary .menu-mark { margin-left: auto; font-size: 15px; font-weight: 700; }
 .status-details[open] .status-title { margin-top: 12px; }
-.status-details > .text-button { margin-top: 8px; }
-.undo-action { margin-top: 4px; }
-.encounter-steps { display: flex; gap: 4px; margin: 10px 0; overflow-x: auto; }
-.encounter-steps span { flex: 1 0 auto; padding: 6px 8px; color: #c5b99f; font-size: 12px; text-align: center; border-bottom: 2px solid #665b43; }
-.encounter-steps span[aria-current="step"] { color: #fff3da; border-color: #e5c178; font-weight: 700; }
-.option-overview { display: grid; gap: 8px; margin-top: 20px; }
-.option-overview > strong { color: #704820; font-size: 12px; }
-.option-summary { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid #9c7a3c; background: #f0e2c6; color: #332015; text-align: left; min-height: 48px; }
-.option-summary span { font-weight: 700; }
-.option-summary small { font-size: 12px; }
-.context-reminders, .reward-checklist { margin-top: 16px; padding: 12px; border: 1px solid #c5a36d; background: #263d38; color: #fff1d2; }
-.context-reminders > strong { color: #f4d396; font-size: 12px; }
+.menu-actions { display: grid; gap: 8px; margin-top: 16px; }
+.undo-action { margin-top: 4px; text-decoration: underline; }
+.encounter-panel, .results-panel { padding: 18px 18px 20px; }
+.encounter-panel h2, .results-panel h2 { margin: 6px 0 12px; font: 600 23px/1.25 'Cinzel', Georgia, serif; overflow-wrap: anywhere; }
+.encounter-panel h2 { color: #332015; }
+.encounter-panel .overline { color: #704820; }
+.card-description { font-size: 18px; line-height: 1.5; }
+.card-reward { margin-top: 12px; color: #62421f; font-size: 14px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.options { display: grid; gap: 10px; margin-top: 16px; }
+.option { border: 1px solid #9c7a3c; background: #f0e2c6; scroll-margin-block: 12px 220px; }
+.option.selected { border: 3px solid #476957; }
+.option-summary { display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 56px; padding: 12px; border: 0; background: transparent; color: #332015; text-align: left; overflow-wrap: anywhere; }
+.option-summary span { font-size: 18px; font-weight: 700; }
+.option-summary small { font-size: 14px; }
+.option.selected .option-summary { background: #cfdcc4; }
+.option-body { padding: 12px; }
+.option-body .card-description { font-size: 17px; }
+.context-reminders { margin-top: 8px; padding: 12px; border: 1px solid #c5a36d; background: #263d38; color: #fff1d2; }
+.context-reminders > strong { color: #f4d396; font-size: 13px; }
 .context-reminders div { margin-top: 8px; }
-.context-reminders p, .encounter-panel .context-reminders p { margin-top: 4px; color: #fff1d2; font-size: 14px; line-height: 1.4; white-space: pre-line; }
-.reward-checklist h3 { margin: 0 0 8px; color: #f4d396; font-size: 16px; }
-.reward-checklist > p { margin: 8px 0; font-size: 14px; line-height: 1.4; }
-.reward-checklist label { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 15px; }
-.reward-checklist input { width: 20px; height: 20px; flex: none; accent-color: #e08b2a; }
+.context-reminders p { margin-top: 4px; font-size: 15px; line-height: 1.4; white-space: pre-line; }
 .encounter-effects > div { display: grid; gap: 6px; }
-.encounter-effects p { font-size: 14px; line-height: 1.4; }
-.mobile-next { display: none; }
+.encounter-effects p { font-size: 15px; line-height: 1.4; }
+.results-panel { margin-top: 12px; border: 2px solid #9c7a3c; border-radius: 5px; background: linear-gradient(145deg, #263d43, #152830 75%); box-shadow: inset 0 0 0 3px #332a1c, 0 8px 20px #09141988; font-size: 16px; line-height: 1.45; }
+.results-panel h2, .results-panel h3 { color: #e5c178; }
+.results-panel h3 { margin: 20px 0 8px; font: 600 17px/1.3 'Cinzel', Georgia, serif; }
+.results-panel > .button { margin-top: 16px; }
+.results-panel .map-outcome { font-size: 14px; }
+.reward-list { margin: 8px 0 0; padding-left: 20px; color: #fff1d2; font-size: 18px; overflow-wrap: anywhere; }
+.recovery-choice { margin: 12px 0 6px; color: #c5b99f; font-size: 14px; }
+.recovery-step { margin-top: 6px; border: 1px solid #806334; background: #10232a; }
+.recovery-step summary { min-height: 48px; padding: 12px; color: #f4d396; font-weight: 700; cursor: pointer; }
+.recovery-step p { padding: 0 12px 12px; }
+.action-bar { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 8px; margin-top: 12px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 2px solid #9c7a3c; background: linear-gradient(#65442d, #39281d); box-shadow: 0 -4px 16px #07131799; }
+.action-context { max-height: 35vh; overflow-y: auto; font-size: 15px; line-height: 1.4; }
+.action-context > :first-child { margin-top: 0; }
+.action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.action-bar .button { min-height: 56px; font-size: 17px; }
+.action-context .roll-confirmation { margin-top: 8px; font-size: 15px; }
+/* No text below 12px. */
+.brand-copy small, .topbar-tag, .boss-tile-info small, .boss-tile-info .boss-set, .boss-tile-info .boss-tile-stats,
+.field-label, .overline, .journey-status, .status-strip span, .setup-stats span, .setup-stats small, .progress-label span { font-size: 12px; }
 @media (max-width: 700px) {
-  .status-details summary { gap: 2px 8px; }
-  .encounter-steps { margin: 8px 0; }
-  .encounter-steps span { padding: 5px 6px; font-size: 11px; }
-  .encounter-footer .encounter-actions, .encounter-footer > .button { display: none; }
-  .in-game .bottom-bar > div { display: none; }
-  .in-game .bottom-bar .small-outline { flex: 0 1 auto; }
-  .in-game .bottom-bar .mobile-next { display: inline-flex; flex: 1; }
+  .status-details summary { gap: 2px 10px; }
+  .in-game .topbar { display: none; }
+  .in-game .app-shell { padding-top: 0; padding-bottom: 0; }
+  .in-game #app { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding-top: 12px; }
+  .in-game .action-bar { margin: auto -12px 0; }
+  .results-panel, .encounter-panel { margin-bottom: 12px; }
+  .in-game .notice { top: 12px; bottom: auto; width: max-content; }
 }

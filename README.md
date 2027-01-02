@@ -2,13 +2,17 @@
 
 A static Too Many Bones encounter companion. Run `node serve.mjs` from the repository root and open `http://127.0.0.1:8765/`. Set the `PORT` environment variable to use a different port. JavaScript modules and JSON loading do not work reliably when opening the HTML file directly.
 
-Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. On touchscreens, you can also swipe across the story text to turn pages. The story page compares option titles and rewards; tap one to read it. Select an option, play it, then use **Record outcome** to record success or failure. The compact adventure status expands to show rewards, reminders, special encounters, and adventure controls.
+Choose a Tyrant from the setup screen. Each day shows the encounter story with its options underneath. Tap the option you are playing to open its text and select it, then tap **Succeeded** or **Failed** in the bar at the bottom. Expiring reminders, next-battle effects, and any roll or battle confirmations appear just above those buttons.
 
-After resolution, the journey screen shows a checklist for the encounter's listed rewards and any player-applied option effects. Progress is recorded automatically; check the encounter instructions and check off only the physical rewards the group earns and applies. Conditional effects still require player confirmation, and an effect that replaces the current encounter must be applied before recording its outcome. The app asks before advancing if listed rewards remain unchecked or effects unapplied. Next-battle reminders appear with the selected option and Tyrant fight; reminders on their last encounter or day appear when recording an outcome.
+The results screen lists the encounter's rewards, any player-applied option effects, and the recovery steps (tap a step to read it). Apply only the physical rewards the group earns; progress is recorded automatically. Conditional effects still require player confirmation, and an effect that replaces the current encounter must be applied before recording its outcome. Tap **Next day** to continue; the app asks first if effects are unapplied. The app does not track loot, health, dice, or baddie stacks.
 
-The latest outcome, next day, reminder removal or completion, special encounter placement, applied effect, or Tyrant result can be undone using the button beneath the adventure status. Undo restores the previous app state, including deck order and reminders; players must reverse physical changes themselves. Only the latest such action is retained, including across reloads.
+The **Menu** at the top shows the Tyrant, day and progress meters, reminders, the journey map, special encounters, and **New adventure**.
 
-The Tyrant selection shows each boss's linked encounter set, day limit, and required progress. The adventure status shows the set saved when the adventure began; older saves show the boss's currently configured set.
+The latest outcome, next day, reminder removal or completion, special encounter placement, applied effect, or Tyrant result can be undone using the button beneath the adventure status. Undoing an outcome takes one tap; other undos ask first. Undo restores the previous app state, including deck order and reminders; players must reverse physical changes themselves. Only the latest such action is retained, including across reloads.
+
+During an adventure the app asks the browser to keep the screen awake. This needs a browser with Screen Wake Lock support and an HTTPS or localhost address.
+
+The Tyrant selection shows each boss's linked encounter set, day limit, and required progress. The adventure menu shows the set saved when the adventure began; older saves show the boss's currently configured set.
 
 The map's gear nodes use the supplied `UI.png` sprite sheet; keep it alongside `styles.css` when publishing the app.
 
