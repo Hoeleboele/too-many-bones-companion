@@ -1,5 +1,6 @@
 {
   "name": "Base set",
+  "opening": "data/opening.json",
   "cards": [
     {
       "title": "Caverns or Cake",

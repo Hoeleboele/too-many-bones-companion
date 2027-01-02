@@ -1,0 +1,567 @@
+{
+  "name": "Undertow",
+  "opening": "data/undertow-opening.json",
+  "openingInstructions": "Before starting, assign letters A-D to the four physical day 1 cards and separately to the four day 2 cards.",
+  "cards": [
+    {
+      "title": "Lets give it a whirl",
+      "description": "You come at a split in the river, to the left a whirlpool in otherwise calm water, to the right you see some dark figures lurking on the river bank.",
+      "reward": "1 levelup, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Go towards the whirlpool",
+          "description": "BQ: baddie pts\r\nParty 1-2: Add 1 water enemies to BQ\r\nParty 3-4: Add 2 water enemies to BQ",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Ready defenses and move towards the dark figures",
+          "description": "BQ: baddie pts\r\nAll gearlocs roll defense dice before the battle",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Beached bums",
+      "description": "You get reach some sandbank filled part of the river",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Free the raft from the sandbanks!",
+          "description": "BQ: 1/2 baddie pts (rounded up) include 2 mech\r\nPlace an obstacle in the topleft and bottom right water spaces. They have HP equal to party size.\r\n\r\nat the end of each round if obstacles remain:\r\nParty 1-2: Add 1 water enemies to BQ\r\nParty 3-4: Add 2 water enemies to BQ",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Quit Yer Snorbin",
+      "description": "During the night you drifted to close to the land and you are now very close to a group of baddies.",
+      "reward": null,
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Its to late attack them!",
+          "description": "BQ: baddie pts\r\nAll defense dice rolled this fight count for bones. 1 shield = 1 bone, 2 shield = 2 bones.",
+          "type": "Fight",
+          "reward": "1 loot each",
+          "progressPoints": 0
+        },
+        {
+          "title": "Grab a paddle and move away",
+          "description": "BQ: baddie pts include 2 water enemies",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Hitching a ride",
+      "description": "You hooked a krelin during fishing. Its speeding you forward!",
+      "reward": null,
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Kill it!",
+          "description": "BQ: baddie pts include water enemies equal to party size.\r\nAll water enemies must be defeated before the end off round 2.\r\nIf not the gearloc with highest INI is moved next to the closest water baddie.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Let it pull us down the river",
+          "description": "BQ: baddie pts\r\nAdd pts to BQ equal to party size and a water enemy to the bottom of the BQ\r\nWater enemies can only be targeted from the start of turn 6.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "The stretched Goat",
+      "description": "A goat is stuck on the side of the river",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Free the goat!",
+          "effects": [
+            { "id": "good-shepherd", "kind": "title", "name": "The good Shepherd", "description": "Future Geophage goats will not flee.", "condition": "Confirm both obstacles were defeated before the end of round 1." }
+          ],
+          "description": "BQ: baddie pts\r\nPlace an obstacle in the top and bottom right water spaces. They have HP equal to party size.\r\nif you defeat both obstacles before the end of round 1 you gain the title The good Shepherd.\r\nFuture Geophage goats will not flee.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Bomb helst",
+      "description": "You realize you have some explosive arrows on board.",
+      "reward": "2 levelups.",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Protect the arrows",
+          "description": "BQ: baddie pts incl. 2 water enemies.\r\nPlace a D6 on a gearloc starting space.\r\nif a gearloc is occupying the space cap its DEX at 2.\r\nif no gearloc is occupying the space at the end of a round remove the D6\r\nif the D6 is on the mat at the end of the fight gain Explosive arrows loot:\r\nDeal 2 dmg to any position and 1 dmg to adjacent spaces. 2 uses.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Right down the middle",
+      "description": "You get to an island. You could go around it but you could also take a cave ride right through the middle of the island.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Take the cave ride",
+          "effects": [
+            { "id": "ebonite-doorway", "kind": "special", "card": "Ebonite Doorway", "placement": "top-four", "condition": "Confirm this option was successful." },
+            { "id": "cave", "kind": "status", "name": "Cave", "description": "For the next 2 encounters, the BQ gets 2 points for party sizes 1-2 or 4 points for party sizes 3-4.", "duration": "encounters", "count": 2 }
+          ],
+          "description": "BQ: baddie pts add water enemies equal to party size.\r\nif successful shuffle special encounter The ebonite doorway into the top 4 cards of the deck.\r\nGain the cave status. The next 2 encounters your BQ gets\r\nParty 1-2: 2 pts\r\nParty 3-4: 4 pts",
+          "type": "Fight",
+          "reward": "1 trove loot",
+          "progressPoints": 0
+        },
+        {
+          "title": "Paddle around",
+          "description": "BQ: baddie pts incl. 2 water enemies",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Uh-Oh",
+      "description": "oh crab",
+      "reward": null,
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "I've been shot at",
+          "description": "The goblin responsible is already out of range.\r\nBQ: baddie pts\r\nRanged baddies have surprise",
+          "type": "Fight",
+          "reward": "2 levelups, 1 loot each",
+          "progressPoints": 0
+        },
+        {
+          "title": "I've been shat at",
+          "description": "The dragon responsible is already out of range.\r\nBQ: baddie pts\r\nMelee baddies have surprise",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Beastly rapids",
+      "description": "You come to a split in the river. To the left a rapid stream, to the right hungry apes on the side of the river.",
+      "reward": "1 levelup, 2 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "To the rapids!",
+          "description": "BQ: baddie pts incl 2 water baddies\r\nat the end of round 1, 3, 5 slide all water enemies to the right most position.\r\nat the end of round 2, 4, 6+ slide all enemies on the raft to the left most position.\r\nrows dont change during sliding.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Apes it is...",
+          "description": "BQ: baddie pts use beast to create the BQ before using other baddies.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Narrow minded",
+      "description": "A narrow pass comes before you",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Slow down let them come",
+          "description": "BQ: baddie pts\r\nParty 1-2: Add four 1pt baddies to BQ\r\nParty 3-4: Add three 5pt baddies to BQ\r\nAt most 2 baddies can be placed at anytime.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Go fast engage them.",
+          "description": "BQ: baddie pts\r\nBefore each round roll D6 on 1-2 place a 1pt baddie on any available space on the raft.\r\nBaddies without lane markers will go last in turn order in a order of the players choosing.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Fish & ships",
+      "description": "We could go for a break. Do we fish for extra food or do we dive for some loot.",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Food!",
+          "description": "BQ: 1 water baddie\r\nat the end of each round remove alive water baddies from the map.\r\nat the start of round 2 onward place a water baddie on the map.\r\nall HP removed from baddies is gained as buff HP on the gearloc hitting it.\r\nyou play rounds equal to party size.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Loot!",
+          "description": "Each player draws a trove loot. \r\nCost 1 HP, attempt to lockpick.\r\nall chest opened are kept as loot. All unopened chest are discarded.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Dawn with the ship",
+      "description": "You get blocked by a mohlnor ship.",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Make a deal",
+          "description": "The party must discard 1 loot.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Offer a bribe",
+          "effects": [
+            { "id": "mohlnor-reference", "kind": "special", "card": "Mohlnor adventuring reference", "placement": "shuffle", "condition": "Confirm the required loot was discarded." }
+          ],
+          "description": "Discard the Mecalabesh Pipe or the Dragon scales loot card.\r\nIf you do this shuffle special encounter: Mohlnor adventuring reference into the deck.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Feeling bloated",
+      "description": "You are very hungry",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Go for some bloat fish",
+          "effects": [
+            { "id": "poisoned", "kind": "status", "name": "Poisoned", "description": "In the next battle, all gearlocs start with 2 poison.", "duration": "battle", "count": 1 }
+          ],
+          "description": "Each gearloc gains 4 buff hp\r\nParty gains the Poisoned status. Next battle all gearlocs start with 2 poison.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Shoot down some birds",
+          "effects": [
+            { "id": "exhausted-attacks", "kind": "status", "name": "Exhausted attack dice", "description": "Gearlocs who failed to defeat a stack start the next fight with all attack dice exhausted.", "duration": "battle", "count": 1, "condition": "Confirm at least one gearloc failed to defeat a stack." }
+          ],
+          "description": "Place stacks of 2 HP equal to party size.\r\nGearlocs can make attacks with all their attack dice to try and defeat a stack. If you fail to defeat a stack you start the next fight with all attack dice exhausted.\r\nFor each defeated stack the party can distribute 2 buff HP.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "The burning sensation of Ash-letes foot",
+      "description": "You are resting on a volcanic island when suddenly you are attacked",
+      "reward": "1 levelup, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Fight on land",
+          "description": "BQ: baddie pts add pts equal to party size.\r\nAt the start of every round burn all non scales units for 1 true damage.\r\nif any unit is defeated flip its chip. Units on defeated chips dont take damage from the burn.",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Fight in the shoreline",
+          "description": "BQ: baddie pts\r\nbefore the first round roll all attack dice of the enemies and all defense dice of the gearlocs.\r\nall damage not blocked is distributed between all gearlocs. (players choice)",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Under pressure",
+      "description": "You are exploring a temple when suddenly the room starts closing.",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Open the puzzle door quickly",
+          "effects": [
+            { "id": "council-research", "kind": "special", "card": "Council Labs: Research and development", "placement": "shuffle", "condition": "Confirm this option was successful." }
+          ],
+          "description": "BQ: baddie pts incl. 2 mech\r\nRoll a D6 3 times. place obstacle chips on the corresponding water positions.\r\nA gearloc may spend 2 dex when next to a chip to press the button. If you press all buttons in order from low to high the battle ends. \r\nIf successful shuffle Council Labs: Research and development into the deck.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Skip the door focus on the fight",
+          "description": "BQ: baddie pts incl. 2 krellin",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Indiana bones",
+      "description": "You know this story do you grab the idol or not?",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Grab it",
+          "description": "BQ: baddie pts \r\nadd a 5pts baddie for each gearloc on the bottom of the BQ\r\nplace a obstacle chip on lane 1 ranged position. this is the boulder it moves 1 space towards the closest gearloc at the end of every round. If it moves into a space that is not empty that unit there is defeated.\r\nauto unlock all loot gained from this choice.",
+          "type": "Fight",
+          "reward": "1 trove loot each",
+          "progressPoints": 0
+        },
+        {
+          "title": "Skip that idol just fight",
+          "description": "BQ: baddie pts \r\nadd pts equal to party size.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "One of these things is not like the other",
+      "description": "You see a statue of a Mechorilla it looks very real",
+      "reward": "1 levelup, 1 trove loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Touch it",
+          "description": "BQ: baddie pts\r\nAdd Mechorilla (20pt) to the top of the BQ.\r\nIn this battle Mechorilla treats all units as enemies",
+          "type": "Fight",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Stay away from it",
+          "description": "BQ: baddie pts\r\nif you did not win yet at the end of round 5:\r\nAdd Mechorilla (20pt) to the bottom of the BQ.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Bringing down the house",
+      "description": "You come upon a glass house",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "He who lives in a glass house should not play with stones",
+          "description": "BQ: baddie pts\r\nadd pts equal to party size\r\nplace an obstacle with HP equal to party size in each of the top and bottom most spaces of the river spaces.\r\nYou win the battle if you destroy all obstacles or all enemies.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Kings of swing",
+      "description": "Your slinging through the jungle when you see enemies behind and below",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Fight high in the vines",
+          "description": "BQ: baddie pts\r\nBaddies have surprise. Gearlocs must start and move only on river spaces.\r\nyou can move from and to the following connections: 1-2, 3-4, 5-6\r\nif you move through a connection melee gearlocs gain ranged attack this turn.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Dive bomb down",
+          "description": "BQ: baddie pts\r\nsubtract 2 pts from BQ\r\nAt the end of setup and at the end of every round 1 gearloc may setup on the battle mat on any space.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Chimpin aint trapezy",
+      "description": "Your leader got caught",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Free him quickly",
+          "description": "BQ: baddie pts\r\n1 gearloc enters battle at the end of round 1",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "We are not in a hurry to save him",
+          "description": "BQ: baddie pts\r\n1 gearlocs Dex stat is capped at 2 for the first 2 rounds of combat",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Unsettling origin",
+      "description": "During your exploration of a ancient temple you trigger an very load siren",
+      "reward": "2 levelups, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Focus on the siren",
+          "effects": [
+            { "id": "research-siren", "kind": "special", "card": "Research and Development", "placement": "top" }
+          ],
+          "description": "BQ: baddie pts incl 2 mech\r\nDuring the first round gearlocs have -1 dex\r\nPlace the special encounter Research and Development on top of the deck.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Focus on the fight",
+          "effects": [
+            { "id": "research-fight", "kind": "special", "card": "Research and Development", "placement": "top" }
+          ],
+          "description": "BQ: baddie pts \r\nadd mechs equal to party size.\r\nPlace the special encounter Research and Development on top of the deck.",
+          "type": "Fight",
+          "reward": null,
+          "progressPoints": 1
+        }
+      ]
+    },
+    {
+      "title": "Hearing voices",
+      "description": "During this temple run you keep hearing a strange voice",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [
+        {
+          "title": "Follow it",
+          "description": "BQ: baddie pts\r\nadd 6pts and incl. 4 mech\r\nGearlocs start in the center 4 spaces of the battle mat. place them before the baddies.",
+          "type": "Fight",
+          "reward": "2 levelups, 2 loot each",
+          "progressPoints": 1
+        },
+        {
+          "title": "Ignore it keep going",
+          "effects": [
+            { "id": "horror-factory", "kind": "special", "card": "Horror factory", "placement": "replace", "condition": "Replace this encounter on the current day. Apply the 1 HP loss manually." }
+          ],
+          "description": "Look for the special encounter Horror factory in your deck encounter that card instead.\r\nEach gearloc loses 1 HP.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Krelin kookout",
+      "description": "A small carnival is going on at the river shore. You join in for a game.",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Knives ready? lets play!",
+          "description": "All gearlocs roll their attack and defense dice combined and together in rounds. Do not reroll bones.\r\nThe first gearloc to have all dice showing bones gets 5 buff HP.\r\nOther gearlocs gain 2 buff HP",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Under new management",
+      "description": "You join in on a make a bot workshop in a village in the jungle",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Build a bot workshop",
+          "effects": [
+            { "id": "built-bot", "kind": "status", "name": "Friendly bot", "description": "The bot is a friendly unit in the next fight. Track its stats at the table.", "duration": "battle", "count": 1, "condition": "Confirm the bot was built and not destroyed." }
+          ],
+          "description": "Party may build a bot by assigning a 1, 2 and a 3 in any order for its HP, Atk, and Def Stats. \r\nParty may also roll a D6 as many times as they choose to attempt to improve those Stats:\r\n4-6: Add 1 Stat\r\n2-3: Remove 1 Stat\r\n1: Bot is destroyed.\r\n\r\nThe bot is a friendly unit in the next fight.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Dont forget to smile",
+      "description": "You find a merchant while traveling but he is alone.",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Trade",
+          "description": "Each gearlock may discard X loot cards. Then they may draw X loot cards. ",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Capture the merchant",
+          "effects": [
+            { "id": "merchant", "kind": "title", "name": "Merchant in our party", "description": "When searching for better loot, draw 2 more. One gearloc cannot have more than 2 loot cards or any heavy cards." }
+          ],
+          "description": "Gain the special Title: Merchant in our party\r\nWhen drawing loot cards while searching for better loot draw 2 more. 1 gearloc in the party cannot have more then 2 loot cards and no heavy cards.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Tyranical typhoon",
+      "description": "The storm is heavy today. It really damaged your boat. Atleast we made more progress....",
+      "reward": "2 levelups",
+      "progressPoints": 2,
+      "options": [
+        {
+          "title": "We must throw stuff away to not sink",
+          "effects": [
+            { "id": "weight-limit", "kind": "status", "name": "Raft weight limit", "description": "Until the end of the next day, total weight cannot exceed today's BQ points. Loot, each HP and each skill die each weigh 1.", "duration": "days", "count": 1 }
+          ],
+          "description": "Total weight may not be more then BQ points for today.\r\nCalculate weight by:\r\nloot/trove loot = 1\r\nEach HP = 1\r\nEach skill dice = 1\r\nDiscard loot, Remove health or exhaust dice to lower the weight so you dont sink.\r\nThis effect is active until the end of the next day.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        }
+      ]
+    }
+  ]
+}

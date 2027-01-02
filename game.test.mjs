@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { addSpecialEncounter, advanceDay, bossAvailable, createGame, identifyTyrantEncounters, isBossPlayable, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, setNextTyrantOnRoll } from './game.mjs';
+import { addSpecialEncounter, advanceDay, applyEncounterEffect, bossAvailable, completeReminderBattles, createGame, dismissReminder, identifyTyrantEncounters, isBossPlayable, resolveEncounter, restoreOpeningEffects, restoreTyrantReshuffles, selectOpeningCards, setNextTyrantOnRoll } from './game.mjs';
 
 const card = (title, progressPoints = 1, optionProgress = 0) => ({
   title, description: title, progressPoints,
@@ -10,12 +10,59 @@ const card = (title, progressPoints = 1, optionProgress = 0) => ({
 const opening = [card('First'), card('Second'), card('Third')];
 const boss = { name: 'Boss', deck: 'data/decks/base-set.json', dayLimit: 6, requiredProgress: 3, bossCards: [card('Boss card')] };
 const makeGame = () => createGame(boss, opening, [card('A'), card('B'), card('C')], [card('Special')], () => 0);
+const effectGame = () => JSON.parse(JSON.stringify(makeGame()));
 
 test('builds a full deck with ordered opening and boss encounter', () => {
   const game = makeGame();
   assert.equal(game.deck.length, 6);
   assert.deepEqual(game.deck.slice(0, 3).map(item => item.title), ['First', 'Second', 'Third']);
   assert.equal(game.deck.filter(item => item.title === 'Boss card').length, 1);
+});
+
+test('selects one independent card from each opening pool while preserving fixed openings', () => {
+  const pools = { pools: [
+    [card('1A'), card('1B'), card('1C'), card('1D')],
+    [card('2A'), card('2B'), card('2C'), card('2D')]
+  ] };
+  const rolls = [0, 0.999];
+  assert.deepEqual(selectOpeningCards(pools, () => rolls.shift()).map(item => item.title), ['1A', '2D']);
+  for (let index = 0; index < 4; index += 1) {
+    assert.deepEqual(selectOpeningCards(pools, () => (index + 0.5) / 4).map(item => item.title),
+      [`1${'ABCD'[index]}`, `2${'ABCD'[index]}`]);
+  }
+  assert.deepEqual(selectOpeningCards({ cards: opening }, () => { throw new Error('Fixed openings must not be randomized'); }), opening);
+  for (const invalid of [{}, { cards: [] }, { pools: [[], [card('2')]] }, { cards: opening, pools: [] }]) {
+    assert.throws(() => selectOpeningCards(invalid), /opening encounter data is invalid/);
+  }
+  assert.throws(() => selectOpeningCards(pools, () => 1), /random value is invalid/);
+});
+
+test('manual placeholder progress requires an explicit valid value only on success', () => {
+  const game = effectGame();
+  game.deck[0].manualProgress = true;
+  for (const value of [undefined, -1, 1.5, NaN]) {
+    assert.throws(() => resolveEncounter(game, 0, true, () => 0, { manualProgress: value }), /total progress/);
+    assert.equal(game.resolved, false);
+    assert.equal(game.progress, 0);
+  }
+  resolveEncounter(game, 0, true, () => 0, { manualProgress: 2 });
+  assert.equal(game.progress, 2);
+  const failed = effectGame();
+  failed.deck[0].manualProgress = true;
+  resolveEncounter(failed, 0, false);
+  assert.equal(failed.progress, 0);
+  const zero = effectGame();
+  zero.deck[0].manualProgress = true;
+  resolveEncounter(zero, 0, true, () => 0, { manualProgress: 0 });
+  assert.equal(zero.progress, 0);
+});
+
+test('preserves the selected encounter set in saved adventures', () => {
+  const game = createGame(boss, opening, [card('A'), card('B'), card('C')], [], () => 0, { deckName: ' Undertow ' });
+  assert.equal(JSON.parse(JSON.stringify(game)).boss.deckName, 'Undertow');
+  const unnamed = createGame(boss, opening, [card('A'), card('B'), card('C')], [], () => 0, { deckName: null });
+  assert.equal(JSON.parse(JSON.stringify(unnamed)).boss.deckName, null);
+  assert.throws(() => createGame(boss, opening, [card('A'), card('B'), card('C')], [], () => 0, { deckName: '  ' }), /invalid settings/);
 });
 
 test('excluding Tyrant encounters replaces each one with a random linked-deck card', () => {
@@ -210,16 +257,26 @@ test('bosses with a deck but no Tyrant encounters play without them', () => {
 test('bundled adventure data produces playable decks for every boss', async () => {
   const load = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
   const bosses = (await load('data/bosses.json')).bosses;
-  const openingCards = (await load('data/opening.json')).cards;
   const specialCards = (await load('data/special-encounters.json')).cards;
-  assert.equal(openingCards.length, 3);
   assert.equal(new Set(bosses.map(item => item.portrait)).size, bosses.length);
   for (const configuredBoss of bosses) {
     assert.ok(Number.isInteger(configuredBoss.portrait) && configuredBoss.portrait >= 0 && configuredBoss.portrait <= 11);
     if (!isBossPlayable(configuredBoss)) continue;
-    const encounters = (await load(configuredBoss.deck)).cards;
+    const deck = await load(configuredBoss.deck);
+    const openingData = await load(deck.opening);
+    const openingCards = selectOpeningCards(openingData);
+    if (deck.name === 'Undertow') {
+      assert.deepEqual(openingData.pools.map(pool => pool.length), [4, 4]);
+      assert.equal(openingCards.length, 2);
+      assert.ok(openingCards.every(item => item.manualProgress && item.title.includes('placeholder')));
+    } else if (deck.name === 'Base set') {
+      assert.equal(openingCards.length, 3);
+    }
+    const encounters = deck.cards;
     const game = createGame(configuredBoss, openingCards, encounters, specialCards);
     assert.equal(game.deck.length, configuredBoss.dayLimit);
+    assert.equal(game.openingCount, openingCards.length);
+    assert.deepEqual(JSON.parse(JSON.stringify(game)).deck.slice(0, openingCards.length).map(item => item.title), openingCards.map(item => item.title));
     assert.equal(game.deck.filter(encounter => encounter.tyrantEncounter).length, configuredBoss.bossCards?.length || 0);
     const withoutTyrant = createGame(configuredBoss, openingCards, encounters, specialCards, Math.random, { includeTyrantEncounters: false });
     assert.equal(withoutTyrant.deck.length, configuredBoss.dayLimit);
@@ -230,4 +287,156 @@ test('bundled adventure data produces playable decks for every boss', async () =
       assert.ok(encounter.options.every(option => option.title && option.description));
     }
   }
+});
+
+test('top placement overrides protected openings and later shuffles preserve them', () => {
+  const game = makeGame();
+  game.specialCards = [card('Top'), card('Shuffled')];
+  addSpecialEncounter(game, 0, () => 0, 'top');
+  assert.deepEqual(game.deck.slice(0, 4).map(item => item.title), ['First', 'Top', 'Second', 'Third']);
+  addSpecialEncounter(game, 0, () => 0, 'shuffle');
+  assert.deepEqual(game.deck.slice(0, 4).map(item => item.title), ['First', 'Top', 'Second', 'Third']);
+  assert.equal(game.boss.dayLimit, 6);
+  assert.throws(() => addSpecialEncounter(game, 0, () => 0, 'top'), /not available/);
+});
+
+test('shuffle with next four includes only those cards and handles a short deck', () => {
+  const game = makeGame();
+  const before = game.deck.slice(1).map(item => item.title);
+  addSpecialEncounter(game, 0, () => 0, 'top-four');
+  assert.deepEqual(game.deck.slice(1, 6).map(item => item.title).sort(), [...before.slice(0, 4), 'Special'].sort());
+  assert.deepEqual(game.deck.slice(6).map(item => item.title), before.slice(4));
+  const short = makeGame();
+  short.deck = short.deck.slice(0, 2);
+  addSpecialEncounter(short, 0, () => 0, 'top-four');
+  assert.deepEqual(short.deck.slice(1).map(item => item.title).sort(), ['Second', 'Special']);
+});
+
+test('Horror factory replaces the current encounter from the pool or the undrawn deck', () => {
+  for (const inDeck of [false, true]) {
+    const game = effectGame();
+    const horror = card('Horror factory', 2);
+    game.deck[0].options[0].effects = [{ id: 'horror', kind: 'special', card: horror.title, placement: 'replace' }];
+    if (inDeck) game.deck.push(horror); else game.specialCards.push(horror);
+    game.selectedOption = 0;
+    const original = game.deck[0];
+    applyEncounterEffect(game, 0);
+    assert.equal(game.day, 1);
+    assert.equal(game.progress, 0);
+    assert.equal(game.deck[0].title, horror.title);
+    assert.equal(game.replacedEncounters[0].card, original);
+    assert.equal(game.deck.filter(item => item.title === horror.title).length, 1);
+    assert.equal(game.specialCards.some(item => item.title === horror.title), false);
+    assert.equal(game.selectedOption, null);
+    resolveEncounter(game, 0, true);
+    assert.equal(game.progress, 2);
+  }
+});
+
+test('special effects reject missing cards and resolved replacements without mutating state', () => {
+  const game = effectGame();
+  game.deck[0].options[0].effects = [{ id: 'missing', kind: 'special', card: 'Missing', placement: 'replace' }];
+  game.selectedOption = 0;
+  const before = JSON.stringify(game);
+  assert.throws(() => applyEncounterEffect(game, 0), /not available/);
+  assert.equal(JSON.stringify(game), before);
+  game.specialCards.push(card('Missing'));
+  resolveEncounter(game, 0, true);
+  const resolved = JSON.stringify(game);
+  assert.throws(() => applyEncounterEffect(game, 0), /before recording/);
+  assert.equal(JSON.stringify(game), resolved);
+});
+
+test('titles and temporary reminders persist, count only future encounters, and can be removed', () => {
+  let game = effectGame();
+  game.deck[0].options[0].effects = [
+    { id: 'title', kind: 'title', name: 'Shepherd', description: 'Goats stay.' },
+    { id: 'cave', kind: 'status', name: 'Cave', description: 'Extra points.', duration: 'encounters', count: 2 },
+    { id: 'weight', kind: 'status', name: 'Weight', description: 'Weight limit.', duration: 'days', count: 1 }
+  ];
+  game.selectedOption = 0;
+  for (let index = 0; index < 3; index += 1) applyEncounterEffect(game, index);
+  assert.throws(() => applyEncounterEffect(game, 0), /already been applied/);
+  resolveEncounter(game, 0, true);
+  game = JSON.parse(JSON.stringify(game));
+  assert.equal(game.reminders.find(item => item.id === 'cave').remaining, 2);
+  advanceDay(game);
+  resolveEncounter(game, 0, false);
+  assert.equal(game.reminders.find(item => item.id === 'cave').remaining, 1);
+  assert.equal(game.reminders.some(item => item.id === 'weight'), false);
+  advanceDay(game);
+  resolveEncounter(game, 0, true);
+  assert.deepEqual(game.reminders.map(item => item.id), ['title']);
+  dismissReminder(game, 'title');
+  assert.deepEqual(game.reminders, []);
+});
+
+test('next-battle reminders require explicit battle confirmation and support same-day Tyrant fights', () => {
+  const game = effectGame();
+  game.deck[0].options[0].effects = [{ id: 'poison', kind: 'status', name: 'Poisoned', description: 'Poison.', duration: 'battle', count: 1 }];
+  game.selectedOption = 0;
+  applyEncounterEffect(game, 0);
+  resolveEncounter(game, 0, true, () => 0, { battleCompleted: true });
+  assert.equal(game.reminders.length, 1);
+  advanceDay(game);
+  resolveEncounter(game, 0, true);
+  assert.equal(game.reminders.length, 1);
+  advanceDay(game);
+  resolveEncounter(game, 0, false, () => 0, { battleCompleted: true });
+  assert.equal(game.reminders.length, 0);
+
+  const bossFight = effectGame();
+  bossFight.deck[0].options[0].effects = [{ id: 'bot', kind: 'status', name: 'Bot', description: 'Friendly bot.', duration: 'battle', count: 1 }];
+  bossFight.selectedOption = 0;
+  applyEncounterEffect(bossFight, 0);
+  completeReminderBattles(bossFight);
+  assert.equal(bossFight.reminders.length, 0);
+});
+
+test('existing saved games retain their original special controls and cannot apply new effects', () => {
+  const game = effectGame();
+  delete game.undertowEffects;
+  delete game.reminders;
+  delete game.appliedEffects;
+  delete game.replacedEncounters;
+  game.deck[0].options[0].effects = [{ id: 'title', kind: 'title', name: 'Title' }];
+  game.selectedOption = 0;
+  assert.throws(() => applyEncounterEffect(game, 0), /available effect/);
+  assert.throws(() => addSpecialEncounter(game, 0, () => 0, 'top'), /not available/);
+  addSpecialEncounter(game, 0, () => 0);
+  assert.deepEqual(game.deck.slice(0, 3).map(item => item.title), ['First', 'Second', 'Third']);
+});
+
+test('Undertow effect references point to available special cards and retain conditional prompts', async () => {
+  const undertow = JSON.parse(await readFile(new URL('data/decks/Undertow.json', import.meta.url), 'utf8'));
+  const specials = JSON.parse(await readFile(new URL('data/special-encounters.json', import.meta.url), 'utf8')).cards;
+  const effects = undertow.cards.flatMap(item => item.options.flatMap(option => option.effects || []));
+  for (const effect of effects.filter(item => item.kind === 'special')) {
+    assert.ok(specials.some(item => item.title === effect.card), effect.card);
+  }
+  assert.ok(effects.find(item => item.id === 'good-shepherd').condition);
+  assert.ok(effects.find(item => item.id === 'built-bot').condition);
+});
+
+test('bundled Undertow options apply their specific deck and status effects', async () => {
+  const undertow = JSON.parse(await readFile(new URL('data/decks/Undertow.json', import.meta.url), 'utf8'));
+  const specials = JSON.parse(await readFile(new URL('data/special-encounters.json', import.meta.url), 'utf8')).cards;
+  const cave = effectGame();
+  cave.specialCards = structuredClone(specials);
+  cave.deck[0] = structuredClone(undertow.cards.find(item => item.title === 'Right down the middle'));
+  cave.selectedOption = 0;
+  const next = cave.deck.slice(1, 5).map(item => item.title);
+  applyEncounterEffect(cave, 0, () => 0);
+  applyEncounterEffect(cave, 1);
+  assert.deepEqual(cave.deck.slice(1, 6).map(item => item.title).sort(), [...next, 'Ebonite Doorway'].sort());
+  assert.equal(cave.reminders[0].remaining, 2);
+  assert.throws(() => applyEncounterEffect(cave, 0), /already been applied/);
+
+  const siren = effectGame();
+  siren.specialCards = structuredClone(specials);
+  siren.deck[0] = structuredClone(undertow.cards.find(item => item.title === 'Unsettling origin'));
+  siren.selectedOption = 1;
+  applyEncounterEffect(siren, 0);
+  assert.equal(siren.deck[1].title, 'Research and Development');
+  assert.equal(siren.deck[2].title, 'Second');
 });

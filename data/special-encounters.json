@@ -21,6 +21,34 @@
       "reward": null,
       "progressPoints": 0,
       "options": [{ "title": "Hunt the hunters", "description": "Resolve this special encounter.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "Mohlnor adventuring reference",
+      "description": "Temporary placeholder. Replace with the actual special encounter.",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [{ "title": "Resolve the encounter", "description": "Use the physical special encounter card.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "Council Labs: Research and development",
+      "description": "Temporary placeholder. Replace with the actual special encounter.",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [{ "title": "Resolve the encounter", "description": "Use the physical special encounter card.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "Research and Development",
+      "description": "Temporary placeholder. Replace with the actual special encounter.",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [{ "title": "Resolve the encounter", "description": "Use the physical special encounter card.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
+    },
+    {
+      "title": "Horror factory",
+      "description": "Temporary placeholder. Replace with the actual special encounter.",
+      "reward": null,
+      "progressPoints": 0,
+      "options": [{ "title": "Resolve the encounter", "description": "Use the physical special encounter card.", "type": "Encounter", "reward": null, "progressPoints": 0 }]
     }
   ]
 }

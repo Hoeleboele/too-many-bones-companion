@@ -4,16 +4,26 @@ A static Too Many Bones encounter companion. Run `node serve.mjs` from the repos
 
 Choose a Tyrant from the setup screen, then use the arrows beside an encounter to read its story and options. On touchscreens, you can also swipe across the story text to turn pages. Select an option and confirm it to record success or failure. The journey map shows current progress and lets you draw the next card after resolving the encounter; you can also return to the current encounter from the map.
 
+The Tyrant selection shows each boss's linked encounter set. The adventure status shows the set saved when the adventure began; older saves show the boss's currently configured set.
+
 The map's gear nodes use the supplied `UI.png` sprite sheet; keep it alongside `styles.css` when publishing the app.
 
 ## Editing adventure data
 
 - `data/bosses.json` contains boss names, portrait indexes, day limits, required progress, paths to their encounter decks, and boss encounter cards. Bosses without a linked deck appear as coming soon; bosses with a deck but no Tyrant encounter cards can be played without those cards. The `portrait` index selects a portrait from `Bosses2.png` using the positions defined in `styles.css`; index 11 uses `GoblinQueen.png`. Set `reshuffleAfterResolution` to `true` on a boss card that must return to the encounter deck after resolution.
-- `data/opening.json` contains exactly three opening cards, in their fixed draw order. The included cards are temporary.
+- `data/opening.json` contains the base set's three fixed opening cards. `data/undertow-opening.json` contains two pools of four Undertow opening placeholders.
 - `data/special-encounters.json` contains the special encounters available to add during play. The included cards are temporary. A selected card is removed from this pool for the current adventure.
 - `data/decks/base-set.json` is a copy of the supplied base deck. Replace or update this copy when the deck changes. Add other deck JSON files to this directory and refer to them from a boss's `deck` field.
 
-Deck files use the same `name` and `cards` format as the desktop deck editor. A card and its chosen option award their progress together only when the encounter succeeds. Reward descriptions are shown for the players to apply themselves. A boss's day limit determines the initial deck size: three opening cards, its boss cards, and enough randomly selected cards from its linked deck to fill the remaining days. At setup, you can exclude the boss cards; each is replaced by another random card from the linked deck. Special encounters added later do not extend the deadline.
+Deck files use the same `name` and `cards` format as the desktop deck editor, plus an `opening` path to their opening data. Opening data can contain fixed `cards` in draw order or `pools` of alternatives; one card is selected independently from each pool. Base set adventures use fixed cards 1, 2 and 3. Undertow adventures use one random day 1 and one random day 2 card. Before starting an Undertow adventure, assign the four physical day 1 cards letters A-D and do the same separately for the day 2 cards. The selected placeholders identify which physical cards to use; resolve them at the table and enter their total progress when recording a success.
+
+A card and its chosen option award their progress together only when the encounter succeeds. Reward descriptions are shown for the players to apply themselves. A boss's day limit determines the initial deck size: its selected opening cards, boss cards, and enough randomly selected cards from its linked deck to fill the remaining days. At setup, you can exclude the boss cards; each is replaced by another random card from the linked deck. Special encounters added later do not extend the deadline.
+
+New adventures support Undertow's special-encounter and lasting-effect controls. Select an option to see its player-applied effects, then use the buttons to add earned titles or reminders and move the specified special encounter. Conditional results must be confirmed by the players; the app does not resolve combat, loot, or health changes. Hearing voices must be replaced before recording its outcome. Missing special encounters are labeled placeholders: use the physical cards to resolve them.
+
+The special-encounter menu can shuffle a card into the remaining deck, place it on top, or shuffle it together with the next four cards. Placing on top can put a card before the remaining opening encounters; ordinary shuffles still protect them. Titles remain until removed. Cave and weight-limit reminders count down when future encounters are resolved. Next-battle reminders remain until players confirm a battle was completed when resolving an encounter, or use **Mark next battle completed**, including for a Tyrant battle. Reminders can also be removed manually.
+
+These controls apply to new adventures only; existing saved adventures retain their original cards and special-encounter behavior.
 
 Mulmesh's encounter is shuffled into the undrawn deck after either outcome and can appear again. This does not extend the day limit. Matching Mulmesh cards in existing saved adventures also receive this rule.
 

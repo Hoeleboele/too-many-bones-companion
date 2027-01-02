@@ -17,10 +17,30 @@ export function hasTyrantEncounters(boss) {
   return Array.isArray(boss?.bossCards) && boss.bossCards.length > 0;
 }
 
-export function createGame(boss, openingCards, encounterCards, specialCards, random = Math.random, { includeTyrantEncounters = hasTyrantEncounters(boss) } = {}) {
+export function selectOpeningCards(data, random = Math.random) {
+  const validCard = card => card && typeof card.title === 'string' && card.title.trim() &&
+    typeof card.description === 'string' && Array.isArray(card.options) && card.options.length > 0 &&
+    card.options.every(option => option && typeof option.title === 'string' && option.title.trim() && typeof option.description === 'string');
+  if (Array.isArray(data?.cards) && data.pools === undefined && data.cards.length && data.cards.every(validCard)) {
+    return [...data.cards];
+  }
+  if (Array.isArray(data?.pools) && data.cards === undefined && data.pools.length &&
+      data.pools.every(pool => Array.isArray(pool) && pool.length && pool.every(validCard))) {
+    return data.pools.map(pool => {
+      const value = random();
+      if (typeof value !== 'number' || value < 0 || value >= 1 || !Number.isFinite(value)) {
+        throw new Error('The opening card random value is invalid.');
+      }
+      return pool[Math.floor(value * pool.length)];
+    });
+  }
+  throw new Error('The opening encounter data is invalid.');
+}
+
+export function createGame(boss, openingCards, encounterCards, specialCards, random = Math.random, { includeTyrantEncounters = hasTyrantEncounters(boss), deckName } = {}) {
   if (!boss || !Number.isInteger(boss.dayLimit) || boss.dayLimit < openingCards.length ||
       !Number.isInteger(boss.requiredProgress) || boss.requiredProgress < 0 || !isBossPlayable(boss) ||
-      typeof includeTyrantEncounters !== 'boolean') {
+      typeof includeTyrantEncounters !== 'boolean' || (deckName !== undefined && deckName !== null && (typeof deckName !== 'string' || !deckName.trim()))) {
     throw new Error('The selected boss has invalid settings.');
   }
   if (includeTyrantEncounters && !hasTyrantEncounters(boss)) {
@@ -34,12 +54,16 @@ export function createGame(boss, openingCards, encounterCards, specialCards, ran
   const encounters = shuffle(encounterCards, random).slice(0, needed);
   return {
     version: SAVE_VERSION,
-    boss: { name: boss.name, dayLimit: boss.dayLimit, requiredProgress: boss.requiredProgress },
-    deck: [...openingCards, ...shuffle([...tyrantCards.map(card => ({ ...card, tyrantEncounter: true })), ...encounters], random)],
+    boss: { name: boss.name, dayLimit: boss.dayLimit, requiredProgress: boss.requiredProgress, ...(deckName !== undefined ? { deckName: deckName === null ? null : deckName.trim() } : {}) },
+    deck: [...openingCards.map(card => ({ ...card, openingEncounter: true })), ...shuffle([...tyrantCards.map(card => ({ ...card, tyrantEncounter: true })), ...encounters], random)],
     includeTyrantEncounters,
     tyrantEncountersIdentified: true,
     openingCount: openingCards.length,
     specialCards: [...specialCards],
+    undertowEffects: true,
+    reminders: [],
+    appliedEffects: [],
+    replacedEncounters: [],
     day: 1,
     progress: 0,
     viewPage: 0,
@@ -78,11 +102,18 @@ export function identifyTyrantEncounters(game, boss) {
 }
 
 function returnEncounterToDeck(game, card, random) {
-  const protectedEnd = Math.max(game.day, game.openingCount);
+  const protectedEnd = protectedOpeningEnd(game);
   game.deck = [
     ...game.deck.slice(0, protectedEnd),
     ...shuffle([...game.deck.slice(protectedEnd), { ...card }], random)
   ];
+}
+
+function protectedOpeningEnd(game) {
+  if (!game.undertowEffects) return Math.max(game.day, game.openingCount);
+  const lastOpening = game.deck.reduce((last, card, index) =>
+    index >= game.day && card.openingEncounter ? index + 1 : last, game.day);
+  return lastOpening;
 }
 
 export function restoreTyrantReshuffles(game, boss, random = Math.random) {
@@ -127,17 +158,30 @@ export function setNextTyrantOnRoll(game, enabled) {
   game.nextTyrantOnRoll = enabled;
 }
 
-export function resolveEncounter(game, optionIndex, success, random = Math.random) {
+export function resolveEncounter(game, optionIndex, success, random = Math.random, { battleCompleted = false, manualProgress } = {}) {
   const card = game.deck[game.day - 1];
-  if (game.result || game.resolved || !card || !Number.isInteger(optionIndex) || !card.options?.[optionIndex]) {
+  if (game.result || game.resolved || !card || !Number.isInteger(optionIndex) || !card.options?.[optionIndex] ||
+      typeof battleCompleted !== 'boolean') {
     throw new Error('Choose an option on an unresolved encounter first.');
+  }
+  if (success && card.manualProgress && (!Number.isSafeInteger(manualProgress) || manualProgress < 0)) {
+    throw new Error('Enter the total progress earned from the physical encounter.');
   }
   if (game.selectedOption !== optionIndex) game.nextTyrantOnRoll = false;
   game.selectedOption = optionIndex;
   game.resolved = true;
   game.outcome = success ? 'success' : 'failure';
   if (success) {
-    game.progress += (Number(card.progressPoints) || 0) + (Number(card.options[optionIndex].progressPoints) || 0);
+    game.progress += card.manualProgress ? manualProgress :
+      (Number(card.progressPoints) || 0) + (Number(card.options[optionIndex].progressPoints) || 0);
+  }
+  if (game.undertowEffects) {
+    game.reminders = game.reminders.filter(reminder => {
+      if (reminder.originDay >= game.day || reminder.kind !== 'status') return true;
+      if (reminder.duration === 'encounters' || reminder.duration === 'days' ||
+          (reminder.duration === 'battle' && battleCompleted)) reminder.remaining -= 1;
+      return reminder.remaining > 0;
+    });
   }
   if (card.reshuffleAfterResolution) returnEncounterToDeck(game, card, random);
 }
@@ -160,16 +204,74 @@ export function advanceDay(game) {
   game.outcome = null;
 }
 
-export function addSpecialEncounter(game, specialIndex, random = Math.random) {
+export function addSpecialEncounter(game, specialIndex, random = Math.random, placement = 'shuffle') {
   if (game.result || !Number.isInteger(specialIndex) || !game.specialCards[specialIndex]) {
     throw new Error('This special encounter is not available.');
   }
+  if (!['shuffle', 'top', 'top-four'].includes(placement) || (!game.undertowEffects && placement !== 'shuffle')) {
+    throw new Error('This placement is not available.');
+  }
   const [card] = game.specialCards.splice(specialIndex, 1);
-  const protectedEnd = Math.max(game.day, game.openingCount);
-  game.deck = [
-    ...game.deck.slice(0, protectedEnd),
-    ...shuffle([...game.deck.slice(protectedEnd), card], random)
-  ];
+  insertSpecialEncounter(game, card, placement, random);
+}
+
+function insertSpecialEncounter(game, card, placement, random) {
+  if (placement === 'top') {
+    game.deck.splice(game.day, 0, card);
+  } else if (placement === 'top-four') {
+    game.deck.splice(game.day, 4, ...shuffle([card, ...game.deck.slice(game.day, game.day + 4)], random));
+  } else {
+    const protectedEnd = protectedOpeningEnd(game);
+    game.deck = [...game.deck.slice(0, protectedEnd), ...shuffle([...game.deck.slice(protectedEnd), card], random)];
+  }
+}
+
+export function applyEncounterEffect(game, effectIndex, random = Math.random) {
+  const card = game.deck[game.day - 1];
+  const option = card?.options?.[game.selectedOption];
+  const effect = option?.effects?.[effectIndex];
+  if (!game.undertowEffects || game.result || !Number.isInteger(effectIndex) || !effect) {
+    throw new Error('Select an encounter option with an available effect first.');
+  }
+  const key = `${game.day}:${effect.id}`;
+  if (game.appliedEffects.includes(key)) throw new Error('This effect has already been applied.');
+  if (effect.kind === 'title' || effect.kind === 'status') {
+    if (game.reminders.some(reminder => reminder.id === effect.id)) throw new Error('This reminder is already active.');
+    game.reminders.push({ ...effect, originDay: game.day, remaining: effect.count });
+  } else if (effect.kind === 'special') {
+    if (!['shuffle', 'top', 'top-four', 'replace'].includes(effect.placement)) throw new Error('This special encounter placement is invalid.');
+    if (effect.placement === 'replace' && game.resolved) throw new Error('Replace this encounter before recording its outcome.');
+    const deckIndex = game.deck.findIndex((candidate, index) => index >= game.day && candidate.title === effect.card);
+    const poolIndex = game.specialCards.findIndex(candidate => candidate.title === effect.card);
+    if (deckIndex === -1 && poolIndex === -1) throw new Error(`${effect.card} is not available in the undrawn deck or special pool.`);
+    const [special] = deckIndex !== -1 ? game.deck.splice(deckIndex, 1) : game.specialCards.splice(poolIndex, 1);
+    if (effect.placement === 'replace') {
+      game.replacedEncounters.push({ day: game.day, card, selectedOption: game.selectedOption });
+      game.deck[game.day - 1] = special;
+      game.selectedOption = null;
+      game.viewPage = 0;
+      game.nextTyrantOnRoll = false;
+    } else {
+      insertSpecialEncounter(game, special, effect.placement, random);
+    }
+  } else {
+    throw new Error('This encounter effect is invalid.');
+  }
+  game.appliedEffects.push(key);
+}
+
+export function dismissReminder(game, id) {
+  if (!game.undertowEffects || game.result) throw new Error('Reminders are not available.');
+  const index = game.reminders.findIndex(reminder => reminder.id === id);
+  if (index === -1) throw new Error('This reminder is not active.');
+  game.reminders.splice(index, 1);
+}
+
+export function completeReminderBattles(game) {
+  if (!game.undertowEffects || game.result) throw new Error('Reminders are not available.');
+  const eligible = game.reminders.some(reminder => reminder.duration === 'battle');
+  if (!eligible) throw new Error('There are no next-battle reminders ready to complete.');
+  game.reminders = game.reminders.filter(reminder => reminder.duration !== 'battle');
 }
 
 export function bossAvailable(game) {

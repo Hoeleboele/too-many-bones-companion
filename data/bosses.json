@@ -75,25 +75,95 @@
         }
       ]
     },
-    { "id": "Goblin King", "name": "Goblin king","dayLimit": 12,
-      "requiredProgress": 8,"deck": "data/decks/base-set.json", "portrait": 2, "bossCards": [] },
-    { "id": "Goblin Queen", "name": "Goblin queen", "dayLimit": 8, "requiredProgress": 6,
-      "deck": "data/decks/base-set.json", "portrait": 11, "bossCards": [] },
-    { "id": "Duster", "name": "Duster", "dayLimit": 13,
-      "requiredProgress": 10,"deck": "data/decks/base-set.json", "portrait": 3, "bossCards": [] },
-    { "id": "Kendrick", "name": "Kendrick", "dayLimit": 10,
-      "requiredProgress": 8, "deck": "data/decks/base-set.json", "portrait": 4, "bossCards": [] },
-    { "id": "Drellen Paleface", "name": "Drellen paleface", "dayLimit": 10,
-      "requiredProgress": 6, "deck": "data/decks/base-set.json", "portrait": 5, "bossCards": [] },
-    { "id": "Nom", "name": "Nom", "dayLimit": 8,
-      "requiredProgress": 6,"deck": "data/decks/base-set.json", "portrait": 6, "bossCards": [] },
-    { "id": "Barnacle", "name": "Barnacle", "dayLimit": 8,
-      "requiredProgress": 5, "portrait": 7, "bossCards": [] },
-    { "id": "Kollossum", "name": "Kollossum", "dayLimit": 7,
-      "requiredProgress": 5, "portrait": 8, "bossCards": [] },
-    { "id": "Nobulous", "name": "Nobulous", "dayLimit": 10,
-      "requiredProgress": 7, "portrait": 9, "bossCards": [] },
-    { "id": "Vol'Kesh", "name": "Vol'Kesh", "dayLimit": 11,
-      "requiredProgress": 7, "portrait": 10, "bossCards": [] }
+    {
+      "id": "Goblin King",
+      "name": "Goblin king",
+      "dayLimit": 12,
+      "requiredProgress": 8,
+      "deck": "data/decks/base-set.json",
+      "portrait": 2,
+      "bossCards": []
+    },
+    {
+      "id": "Duster",
+      "name": "Duster",
+      "dayLimit": 13,
+      "requiredProgress": 10,
+      "deck": "data/decks/base-set.json",
+      "portrait": 3,
+      "bossCards": []
+    },
+    {
+      "id": "Kendrick",
+      "name": "Kendrick",
+      "dayLimit": 10,
+      "requiredProgress": 8,
+      "deck": "data/decks/base-set.json",
+      "portrait": 4,
+      "bossCards": []
+    },
+    {
+      "id": "Drellen Paleface",
+      "name": "Drellen paleface",
+      "dayLimit": 10,
+      "requiredProgress": 6,
+      "deck": "data/decks/base-set.json",
+      "portrait": 5,
+      "bossCards": []
+    },
+    {
+      "id": "Nom",
+      "name": "Nom",
+      "dayLimit": 8,
+      "requiredProgress": 6,
+      "deck": "data/decks/base-set.json",
+      "portrait": 6,
+      "bossCards": []
+    },
+    {
+      "id": "Barnacle",
+      "name": "Barnacle",
+      "deck": "data/decks/Undertow.json",
+      "dayLimit": 8,
+      "requiredProgress": 5,
+      "portrait": 7,
+      "bossCards": []
+    },
+    {
+      "id": "Goblin Queen",
+      "name": "Goblin queen",
+      "dayLimit": 8,
+      "requiredProgress": 6,
+      "deck": "data/decks/Undertow.json",
+      "portrait": 11,
+      "bossCards": []
+    },
+    {
+      "id": "Kollossum",
+      "name": "Kollossum",
+      "deck": "data/decks/Undertow.json",
+      "dayLimit": 7,
+      "requiredProgress": 5,
+      "portrait": 8,
+      "bossCards": []
+    },
+    {
+      "id": "Nobulous",
+      "name": "Nobulous",
+      "deck": "data/decks/Undertow.json",
+      "dayLimit": 10,
+      "requiredProgress": 7,
+      "portrait": 9,
+      "bossCards": []
+    },
+    {
+      "id": "Vol'Kesh",
+      "name": "Vol'Kesh",
+      "deck": "data/decks/Undertow.json",
+      "dayLimit": 11,
+      "requiredProgress": 7,
+      "portrait": 10,
+      "bossCards": []
+    }
   ]
 }

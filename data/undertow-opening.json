@@ -1,0 +1,188 @@
+{
+  "name": "Undertow opening encounters",
+  "pools": [
+    [
+      {
+      "title": "Eat or retreat",
+      "description": "You escaped Obendar",
+      "reward": "1 levelup, 1 loot each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Keep moving",
+          "description": "Each gearloc gains 1 dex",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Take a break",
+          "description": "Turn over the top baddie chip in each stack.",
+          "type": "Encounter",
+          "reward": "1 loot each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Tools of the trader",
+      "description": "You just left and see a Mohlnor trader in need of help",
+      "reward": "1 levelup",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Tell her to drop the loot and run",
+          "description": "Shuffle Mohlnor Adventuring Reference guide in the deck.",
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Help her with her stuff",
+          "description": "Shuffle Mountain out of a Mohlnor Hill in the deck.",
+          "type": "Encounter",
+          "reward": "1 trove loot each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Your move",
+      "description": "Its chaos just before you leave.",
+      "reward": "1 loot card each",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Just leave and scout ahead",
+          "description": "Every gearlock gets a free scout.",
+          "type": "Encounter",
+          "reward": "1 levelup",
+          "progressPoints": 0
+        },
+        {
+          "title": "Take some time to empty some pockets in the chaos",
+          "description": "Picked a pocket or 2",
+          "type": "Encounter",
+          "reward": "2 loot each",
+          "progressPoints": 0
+        }
+      ]
+    },
+    {
+      "title": "Goating the wrong way",
+      "description": "You see a goat its trying to distract you",
+      "reward": "2 levelups",
+      "progressPoints": 1,
+      "options": [
+        {
+          "title": "Follow the goat",
+          "description": "Skip recovery phase today.\r\nPersistent. After building the BQ in the next encounter add Timid Geophage (1pt) to the top of BQ. Gearlocs have surprise.\r\nDiscard after the next fight.",
+          "effects": [
+            { "id": "Goat", "kind": "status", "name": "Goat", "description": "After building the BQ in the next encounter add Timid Geophage (1pt) to the top of BQ. Gearlocs have surprise.\r\nDiscard after the next fight.", "duration": "battle", "count": 1 }
+          ],
+          "type": "Encounter",
+          "reward": null,
+          "progressPoints": 0
+        },
+        {
+          "title": "Ignore it",
+          "description": "Goats are silly, stay focused",
+          "type": "Encounter",
+          "reward": "1 loot each",
+          "progressPoints": 0
+        }
+      ]
+    }
+    ],
+    [
+      {
+        "title": "Fish and Gearlocs stink after 2 days",
+        "description": "The sewer way out was a stupid idea...",
+        "reward": "2 levelups, 1 loot each",
+        "progressPoints": 1,
+        "options": [
+          {
+            "title": "Move on",
+            "description": "BQ: Baddie pts incl. 1 Water baddie\r\nThe water baddie starts with 1/2 HP rounded down.",
+            "type": "Fight",
+            "reward": null,
+            "progressPoints": 0
+          },
+          {
+            "title": "Freshen up then move on",
+            "description": "BQ: Baddie pts incl. 1 mech\r\nThe mech in this fight has defense capped at 0",
+            "type": "Fight",
+            "reward": null,
+            "progressPoints": 0
+          }
+        ]
+      },
+      {
+        "title": "Should i stay or should i row",
+        "description": "You come upon some pirates while floating",
+        "reward": "2 levelups",
+        "progressPoints": 1,
+        "options": [
+          {
+            "title": "If i row there will be trouble",
+            "description": "BQ: Baddie pts add 1 Water baddie\r\nAll baddies enter battle mat with 2 HP at most.\r\nplace 1 wreckage chip on the raft.",
+            "type": "Fight",
+            "reward": null,
+            "progressPoints": 0
+          },
+          {
+            "title": "If i stay it will be double",
+            "description": "BQ: Baddie pts add 2 mech\r\nAll baddies enter with 2 HP at most",
+            "type": "Encounter",
+            "reward": "1 loot each",
+            "progressPoints": 0
+          }
+        ]
+      },
+      {
+        "title": "Pirating the pirates",
+        "description": "You come across an seemingly empty pirate ship",
+        "reward": "1 levelup, 1 loot each",
+        "progressPoints": 1,
+        "options": [
+          {
+            "title": "Wait till night then try to steal",
+            "description": "BQ: Baddie pts\r\nGearlocs have surprise. They setup on the water spaces.",
+            "type": "Fight",
+            "reward": "1 levelup",
+            "progressPoints": 0
+          },
+          {
+            "title": "Go in and steal in daylight",
+            "description": "BQ: Baddie pts\r\nGearlocs have surprise. each gearloc may draw 1 loot card at the start of combat. This can be used this combat.",
+            "type": "Fight",
+            "reward": null,
+            "progressPoints": 0
+          }
+        ]
+      },
+      {
+        "title": "Settling into our adventure",
+        "description": "You see a group of unsuspecting barbarians in the distance.",
+        "reward": "2 levelups",
+        "progressPoints": 1,
+        "options": [
+          {
+            "title": "Make a distraction and fight them splitup",
+            "description": "BQ: Baddie pts\r\nsubtract 1 pts from BQ\r\nGearlocs have Surprise",
+            "type": "Fight",
+            "reward": null,
+            "progressPoints": 0
+          },
+          {
+            "title": "Charge!",
+            "description": "BQ: Baddie pts",
+            "type": "Fight",
+            "reward": "1 loot each",
+            "progressPoints": 0
+          }
+        ]
+      }
+    ]
+  ]
+}
